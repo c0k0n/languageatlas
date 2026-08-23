@@ -1,7 +1,7 @@
 {
   "name": "Language Atlas",
   "short_name": "Lang Atlas",
-  "description": "An offline field guide to 83 programming languages. Filter by kind, paradigm, typing, execution mode, platform, and runtime.",
+  "description": "An offline-friendly field guide to 83 programming languages with filters, search, comparison, and source notes.",
   "id": "/",
   "start_url": "/",
   "scope": "/",
@@ -15,6 +15,24 @@
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

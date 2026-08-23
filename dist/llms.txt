@@ -1,17 +1,19 @@
-# Language Atlas
+> An offline-friendly field guide to 83 programming languages. Filter by kind, paradigm, typing, typing strength, execution mode, platform, and runtime. Cloudflare Web Analytics measures aggregate site performance.
 
-> An offline field guide to 83 programming languages. Filter by kind, paradigm, typing, typing strength, execution mode, platform, and runtime — no accounts, no tracking, no network required.
+Language Atlas is a hand-maintained dataset of programming languages, presented through filters and full-text search on a static page. Each language entry in `data.json` describes its kind, paradigms, typing, execution, platforms, and runtimes, with an HTTPS official source, review date, and optional caveat note. The page is plain HTML/CSS/JS with a service worker for offline use after the first visit; there is no account, backend, or in-app advertising.
 
-Language Atlas is a hand-maintained dataset of programming languages, presented through filters and full-text search on a single static page. Each language entry is a JSON object in `data.json` describing its kind, paradigms, typing, typing strength, execution mode, platforms, and runtimes, with an optional official homepage URL. The page is a plain HTML/CSS/JS app with a service worker for offline use after the first visit; there is no build step, no backend, and no tracking.
+Cloudflare Web Analytics is enabled on the live deployment. Its performance beacon is loaded from `https://static.cloudflareinsights.com/beacon.min.js` and sends aggregate analytics to Cloudflare’s endpoint. See the in-app Privacy & analytics note and Cloudflare’s documentation for collection details.
 
 ## Key resources
 
-- [Language Atlas homepage](https://languageatlas.pages.dev/): The app itself — filter and search the full dataset of 83 languages.
-- [Language dataset](https://languageatlas.pages.dev/data.json): The complete machine-readable dataset, one JSON entry per language.
-- [Web app manifest](https://languageatlas.pages.dev/manifest.json): PWA metadata for installability.
+- [Language Atlas homepage](https://languageatlas.pages.dev/): The interactive filter, search, and comparison experience.
+- [Language dataset](https://languageatlas.pages.dev/data.json): The reviewed machine-readable dataset.
+- [Language detail pages](https://languageatlas.pages.dev/languages/python/): Crawlable source-linked pages are available for each entry.
+- [Web app manifest](https://languageatlas.pages.dev/manifest.json): PWA metadata and icons.
 - [Sitemap](https://languageatlas.pages.dev/sitemap.xml): URL index for crawlers.
-- [Robots.txt](https://languageatlas.pages.dev/robots.txt): Crawling rules, everything is public.
+- [Robots.txt](https://languageatlas.pages.dev/robots.txt): Crawling rules.
+- [Cloudflare Web Analytics data collection](https://developers.cloudflare.com/web-analytics/data-metrics/data-origin-and-collection/): Official analytics documentation.
 
 ## Optional
 
-- [Source repository](https://github.com/c0k0n/languageatlas): MIT-licensed source, working notes, and history.
+- [Source repository](https://github.com/c0k0n/languageatlas): MIT-licensed source, maintenance tooling, tests, and history.

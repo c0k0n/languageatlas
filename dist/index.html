@@ -9,16 +9,16 @@
   <meta name="robots" content="index, follow" />
   <meta name="referrer" content="no-referrer" />
   <meta name="description"
-    content="An offline field guide to programming languages. Filter by kind, paradigm, typing, execution mode, platform, and runtime — no accounts, no tracking, no network required." />
+    content="An offline-friendly field guide to programming languages. Filter by kind, paradigm, typing, execution mode, platform, and runtime. Cloudflare Web Analytics measures aggregate site performance." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://languageatlas.pages.dev/" />
   <meta property="og:title" content="Language Atlas — Find your language" />
   <meta property="og:description"
-    content="An offline field guide to programming languages. Filter by kind, paradigm, typing, execution mode, platform, and runtime." />
+    content="An offline-friendly field guide to programming languages. Filter by kind, paradigm, typing, execution mode, platform, and runtime." />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Language Atlas — Find your language" />
   <meta name="twitter:description"
-    content="An offline field guide to programming languages. Filter by kind, paradigm, typing, execution mode, platform, and runtime." />
+    content="An offline-friendly field guide to programming languages. Filter by kind, paradigm, typing, execution mode, platform, and runtime." />
   <title>Language Atlas — Find your language</title>
   <link rel="canonical" href="https://languageatlas.pages.dev/" />
   <link rel="alternate" hreflang="en" href="https://languageatlas.pages.dev/" />
@@ -32,7 +32,7 @@
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Language Atlas",
-    "description": "An offline field guide to 83 programming languages. Filter by kind, paradigm, typing, execution mode, platform, and runtime.",
+    "description": "An offline-friendly field guide to 83 programming languages. Filter by kind, paradigm, typing, execution mode, platform, and runtime.",
     "url": "https://languageatlas.pages.dev/",
     "sameAs": "https://github.com/c0k0n/languageatlas",
     "applicationCategory": "DeveloperApplication",
@@ -43,7 +43,7 @@
       "priceCurrency": "USD"
     },
     "featureList": [
-      "Filter 83 programming languages by kind, paradigm, typing, execution mode, platform, and runtime",
+      "Filter programming languages by kind, paradigm, typing, execution mode, platform, and runtime",
       "Full-text search across all language traits",
       "Offline support via service worker",
       "Dark and light themes",
@@ -69,11 +69,17 @@
       <div class="hero-copy" id="top">
         <p class="eyebrow">A FIELD GUIDE TO <span id="hero-count">83</span> LANGUAGES</p>
         <h1>Find the language<br /><em>shaped for your work.</em></h1>
-        <p class="intro">Explore programming languages through the characteristics that matter to you. Everything runs
-          locally — no accounts, no tracking, no network required.</p>
+        <p class="intro">Explore programming languages through the characteristics that matter to you. The atlas works
+          offline after its first visit. Cloudflare Web Analytics measures aggregate site performance; see the privacy
+          note for details.</p>
       </div>
       <div class="hero-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
     </header>
+
+    <div class="update-banner" id="update-banner" hidden role="status">
+      <span>A newer atlas is available.</span>
+      <button type="button" id="update-reload">Reload</button>
+    </div>
 
     <section class="explorer" aria-label="Language explorer">
       <aside class="filters" aria-label="Filters">
@@ -84,7 +90,9 @@
           </div>
           <button class="clear-button" id="clear-filters" type="button" hidden>Clear all</button>
         </div>
-        <p class="filter-help">Select any options. Choices in a section broaden results; sections combine together. Numbers show how many languages match under your other filters. Right-click or long-press an option to exclude it.</p>
+        <p class="filter-help">Select any options. Choices in a section broaden results; sections combine together.
+          Numbers show matches under your other filters. Use <strong>NOT</strong> to exclude an option. Right-click or
+          long-press remains available as a shortcut.</p>
         <div id="filter-groups"></div>
         <button class="method-button" id="method-button" type="button">How classifications work <span>↗</span></button>
       </aside>
@@ -97,7 +105,7 @@
           </div>
           <div class="results-controls">
             <label class="search"><span class="search-icon" aria-hidden="true">⌕</span><input id="search-input"
-                type="search" placeholder="Search languages" autocomplete="off" aria-label="Search languages"
+                type="search" placeholder="Try “JVM” or “standalone”" autocomplete="off" aria-label="Search languages"
                 aria-keyshortcuts="/" /><span class="shortcut" aria-hidden="true">/</span></label>
             <label class="sort">Sort
               <select id="sort-select" aria-label="Sort languages">
@@ -133,10 +141,12 @@
           <button class="action-button" id="compare-close" type="button">Close</button>
         </div>
         <div class="compare-empty" id="compare-empty">
-          <p>Click the <strong>+</strong> button on language cards to select up to 5 languages for a side-by-side comparison.</p>
+          <p>Click the <strong>+</strong> button on language cards to select up to <strong>5</strong> languages for a
+            side-by-side comparison.</p>
         </div>
         <div class="compare-table-wrap" id="compare-table-wrap">
           <table class="compare-table" id="compare-table">
+            <caption class="sr-only">Side-by-side comparison of selected programming languages</caption>
             <thead id="compare-head-row"></thead>
             <tbody id="compare-body"></tbody>
           </table>
@@ -145,19 +155,19 @@
     </section>
 
     <footer><span>LANGUAGE ATLAS / AUGUST 2026</span><span>Built for curious developers</span><button id="footer-method"
-        type="button">Classification notes</button></footer>
+        type="button">Classification notes</button><button id="footer-privacy" type="button">Privacy &amp; analytics</button></footer>
   </main>
 
   <dialog id="method-dialog" aria-labelledby="method-title">
     <div class="dialog-head">
       <p class="eyebrow">METHODOLOGY</p><button class="close-dialog" type="button" aria-label="Close notes">×</button>
     </div>
-    <h2 id="method-title">Useful labels, carefully applied.</h2>
+    <h2 id="method-title" tabindex="-1">Useful labels, carefully applied.</h2>
     <div class="method-copy">
       <p><strong>Scope.</strong> This offline atlas records common, maintained implementations and official first-class
-        targets as of August 2026. A language can appear in more than one category where that reflects a supported
-        implementation or target. “Kind” is the family a language belongs to — general-purpose language, assembly,
-        shell, query language, or portable bytecode.</p>
+        targets. A language can appear in more than one category where that reflects a supported implementation or
+        target. “Kind” is the family a language belongs to — general-purpose language, assembly, shell, query language,
+        or portable bytecode.</p>
       <p><strong>Typing.</strong> Typing is split into two filter sections: “Typing” (static, dynamic, or gradual) and
         “Typing strength” (strong or weak). “Gradual” denotes a language that deliberately combines static and dynamic
         checking. “Strong” and “weak” follow common coercion and implicit-conversion conventions, which are inherently
@@ -166,11 +176,14 @@
         “Interpreted” includes a standard interpreter or VM execution path. Both may apply, especially to VM and JIT
         languages.</p>
       <p><strong>Platforms.</strong> A platform tag means the language has an established implementation, SDK, or
-        first-class compilation target there — not merely that an arbitrary third-party transpiler can theoretically
-        target it.</p>
-      <p><strong>Runtimes.</strong> “Standalone executable” means an official or mainstream implementation can produce a
-        native/self-contained executable. Other entries identify the primary runtime family in this guide — including
-        language-specific interpreters, JavaScript runtimes, and the major VM families.</p>
+        first-class compilation target there. It does not mean every program runs there without platform-specific
+        tooling.</p>
+      <p><strong>Runtimes.</strong> Runtime tags describe the primary execution ecosystem surfaced by the official
+        implementation. “Standalone executable” and “WebAssembly runtime” are distinct from a language-specific
+        interpreter or a VM family.</p>
+      <p><strong>Sources.</strong> Each entry links to an authoritative project or standards homepage. Review dates and
+        source notes are shown in the language detail view. When a capability depends on a specific implementation or
+        version, the note says so instead of presenting it as universal.</p>
     </div>
     <form method="dialog"><button class="dialog-done" type="submit">Got it</button></form>
   </dialog>
@@ -180,8 +193,29 @@
       <p class="eyebrow" id="details-kind"></p>
       <button class="close-dialog" type="button" aria-label="Close details">×</button>
     </div>
-    <h2 id="details-title"></h2>
+    <h2 id="details-title" tabindex="-1"></h2>
     <div class="details-list" id="details-list"></div>
+    <form method="dialog"><button class="dialog-done" type="submit">Close</button></form>
+  </dialog>
+
+  <dialog id="privacy-dialog" aria-labelledby="privacy-title">
+    <div class="dialog-head">
+      <p class="eyebrow">PRIVACY &amp; ANALYTICS</p>
+      <button class="close-dialog" type="button" aria-label="Close privacy note">×</button>
+    </div>
+    <h2 id="privacy-title" tabindex="-1">A small field guide, measured honestly.</h2>
+    <div class="method-copy">
+      <p>The atlas itself has no accounts, backend, or in-app advertising. Your filter, search, theme, and collapsed
+        sidebar preferences stay in the page URL or your browser’s local storage.</p>
+      <p><strong>Cloudflare Web Analytics is enabled.</strong> Cloudflare’s performance beacon loads from
+        <a href="https://static.cloudflareinsights.com/beacon.min.js" target="_blank" rel="noopener noreferrer">static.cloudflareinsights.com</a>
+        and measures aggregate page-performance and usage metrics for this site. The beacon sends data to Cloudflare’s
+        Web Analytics endpoint; it is not used by Language Atlas to identify you or build an advertising profile.</p>
+      <p>Read Cloudflare’s <a href="https://developers.cloudflare.com/web-analytics/data-metrics/data-origin-and-collection/"
+          target="_blank" rel="noopener noreferrer">data-origin documentation</a> and
+        <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">privacy policy</a>.
+        Analytics can be blocked by browser settings or extensions; the atlas remains usable without it.</p>
+    </div>
     <form method="dialog"><button class="dialog-done" type="submit">Close</button></form>
   </dialog>
 

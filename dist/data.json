@@ -24,7 +24,12 @@
     "runtimes": [
       "Language-specific runtime"
     ],
-    "url": "https://github.com/phusen83/8th"
+    "url": "https://8th-dev.com/manual.html",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://8th-dev.com/manual.html"
+    ],
+    "notes": "Official manual used as the source. The entry reflects the 8th implementation and its documented platform support, not every third-party port."
   },
   {
     "name": "ABAP",
@@ -51,7 +56,11 @@
     "runtimes": [
       "Language-specific runtime"
     ],
-    "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm?file=abenabap.htm"
+    "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm?file=abenabap.htm",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm?file=abenabap.htm"
+    ]
   },
   {
     "name": "ARM64 Assembly",
@@ -77,7 +86,12 @@
     "runtimes": [
       "Standalone executable"
     ],
-    "url": "https://developer.arm.com/documentation/"
+    "url": "https://support.arm.com/architectures/a-profile-architecture",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://support.arm.com/architectures/a-profile-architecture"
+    ],
+    "notes": "Platform tags describe Arm A-profile targets and established toolchains; individual binaries still depend on the operating system and device."
   },
   {
     "name": "Arturo",
@@ -103,7 +117,11 @@
       "Standalone executable",
       "Language-specific runtime"
     ],
-    "url": "https://arturo-lang.io"
+    "url": "https://arturo-lang.io",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://arturo-lang.io"
+    ]
   },
   {
     "name": "AWK",
@@ -127,7 +145,11 @@
     "runtimes": [
       "Language-specific runtime"
     ],
-    "url": "https://www.gnu.org/software/gawk/"
+    "url": "https://www.gnu.org/software/gawk/",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://www.gnu.org/software/gawk/"
+    ]
   },
   {
     "name": "Ballerina",
@@ -153,7 +175,11 @@
       "Standalone executable",
       "JVM (Java)"
     ],
-    "url": "https://ballerina.io"
+    "url": "https://ballerina.io",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://ballerina.io"
+    ]
   },
   {
     "name": "Bash",
@@ -177,7 +203,11 @@
     "runtimes": [
       "Language-specific runtime"
     ],
-    "url": "https://www.gnu.org/software/bash/"
+    "url": "https://www.gnu.org/software/bash/",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://www.gnu.org/software/bash/"
+    ]
   },
   {
     "name": "Batch Script",
@@ -199,7 +229,11 @@
     "runtimes": [
       "Language-specific runtime"
     ],
-    "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands"
+    "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands"
+    ]
   },
   {
     "name": "C",
@@ -220,13 +254,17 @@
       "macOS",
       "Linux",
       "iOS",
-      "Android",
-      "Web Browser"
+      "Android"
     ],
     "runtimes": [
       "Standalone executable"
     ],
-    "url": "https://en.cppreference.com/w/c"
+    "url": "https://www.open-std.org/jtc1/sc22/wg14/",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://www.open-std.org/jtc1/sc22/wg14/"
+    ],
+    "notes": "Browser support was removed from the default classification because it normally depends on Emscripten or a WebAssembly toolchain rather than the core C implementation."
   },
   {
     "name": "C#",
@@ -257,7 +295,11 @@
       "Standalone executable",
       "Common Language Runtime (.NET)"
     ],
-    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/"
+    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://learn.microsoft.com/en-us/dotnet/csharp/"
+    ]
   },
   {
     "name": "C++",
@@ -280,13 +322,17 @@
       "macOS",
       "Linux",
       "iOS",
-      "Android",
-      "Web Browser"
+      "Android"
     ],
     "runtimes": [
       "Standalone executable"
     ],
-    "url": "https://isocpp.org"
+    "url": "https://isocpp.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://isocpp.org"
+    ],
+    "notes": "Browser support was removed from the default classification because it normally depends on Emscripten or a WebAssembly toolchain rather than the core C++ implementation."
   },
   {
     "name": "Cairo",
@@ -310,7 +356,11 @@
     "runtimes": [
       "Language-specific runtime"
     ],
-    "url": "https://cairo.org"
+    "url": "https://cairo.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://cairo.org"
+    ]
   },
   {
     "name": "CFML",
@@ -337,7 +387,11 @@
       "Language-specific runtime",
       "JVM (Java)"
     ],
-    "url": "https://cfml.org"
+    "url": "https://helpx.adobe.com/coldfusion/developing-applications.html",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://helpx.adobe.com/coldfusion/developing-applications.html"
+    ]
   },
   {
     "name": "Clojure",
@@ -357,14 +411,17 @@
     "platforms": [
       "Windows",
       "macOS",
-      "Linux",
-      "Android",
-      "Web Browser"
+      "Linux"
     ],
     "runtimes": [
       "JVM (Java)"
     ],
-    "url": "https://clojure.org"
+    "url": "https://clojure.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://clojure.org"
+    ],
+    "notes": "Android and browser support were removed from the default classification because those routes typically use ClojureDart, ClojureScript, or other distinct toolchains rather than the core Clojure/JVM implementation."
   },
   {
     "name": "COBOL",
@@ -388,7 +445,11 @@
     "runtimes": [
       "Standalone executable"
     ],
-    "url": "https://www.ibm.com/docs/en/cobol-zos"
+    "url": "https://www.ibm.com/products/cobol-compiler-zos",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://www.ibm.com/products/cobol-compiler-zos"
+    ]
   },
   {
     "name": "CoffeeScript",
@@ -414,7 +475,11 @@
     "runtimes": [
       "Language-specific runtime"
     ],
-    "url": "https://coffeescript.org"
+    "url": "https://coffeescript.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://coffeescript.org"
+    ]
   },
   {
     "name": "Common Lisp",
@@ -441,7 +506,11 @@
       "Standalone executable",
       "Language-specific runtime"
     ],
-    "url": "https://common-lisp.net"
+    "url": "https://common-lisp.net",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://common-lisp.net"
+    ]
   },
   {
     "name": "Crystal",
@@ -465,7 +534,11 @@
     "runtimes": [
       "Standalone executable"
     ],
-    "url": "https://crystal-lang.org"
+    "url": "https://crystal-lang.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://crystal-lang.org"
+    ]
   },
   {
     "name": "D",
@@ -485,13 +558,17 @@
     "platforms": [
       "Windows",
       "macOS",
-      "Linux",
-      "Web Browser"
+      "Linux"
     ],
     "runtimes": [
       "Standalone executable"
     ],
-    "url": "https://dlang.org"
+    "url": "https://dlang.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://dlang.org"
+    ],
+    "notes": "Browser support was removed from the default classification because it normally depends on a separate WebAssembly or JavaScript backend rather than the core D toolchain."
   },
   {
     "name": "Dart",
@@ -521,7 +598,11 @@
       "Standalone executable",
       "Language-specific runtime"
     ],
-    "url": "https://dart.dev"
+    "url": "https://dart.dev",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://dart.dev"
+    ]
   },
   {
     "name": "Delphi Pascal",
@@ -548,7 +629,11 @@
     "runtimes": [
       "Standalone executable"
     ],
-    "url": "https://www.embarcadero.com/products/delphi"
+    "url": "https://www.embarcadero.com/products/delphi",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://www.embarcadero.com/products/delphi"
+    ]
   },
   {
     "name": "Elixir",
@@ -558,7 +643,6 @@
     ],
     "typing": [
       "Dynamic",
-      "Gradual",
       "Strong"
     ],
     "execution": [
@@ -573,7 +657,12 @@
     "runtimes": [
       "BEAM (Erlang)"
     ],
-    "url": "https://elixir-lang.org"
+    "url": "https://elixir-lang.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://elixir-lang.org"
+    ],
+    "notes": "Elixir is classified as dynamically typed; its BEAM ecosystem provides runtime checks and protocols but does not make Elixir a statically or gradually typed language."
   },
   {
     "name": "Elm",
@@ -595,7 +684,11 @@
     "runtimes": [
       "Language-specific runtime"
     ],
-    "url": "https://elm-lang.org"
+    "url": "https://elm-lang.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://elm-lang.org"
+    ]
   },
   {
     "name": "Emacs Lisp",
@@ -621,7 +714,11 @@
     "runtimes": [
       "Language-specific runtime"
     ],
-    "url": "https://www.gnu.org/software/emacs/manual/html_node/emacs/index.html"
+    "url": "https://www.gnu.org/software/emacs/manual/html_node/emacs/index.html",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://www.gnu.org/software/emacs/manual/html_node/emacs/index.html"
+    ]
   },
   {
     "name": "Erlang",
@@ -645,7 +742,11 @@
     "runtimes": [
       "BEAM (Erlang)"
     ],
-    "url": "https://www.erlang.org"
+    "url": "https://www.erlang.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://www.erlang.org"
+    ]
   },
   {
     "name": "Euphoria",
@@ -672,7 +773,11 @@
       "Standalone executable",
       "Language-specific runtime"
     ],
-    "url": "https://openeuphoria.org"
+    "url": "https://openeuphoria.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://openeuphoria.org"
+    ]
   },
   {
     "name": "F#",
@@ -693,13 +798,17 @@
     "platforms": [
       "Windows",
       "macOS",
-      "Linux",
-      "Web Browser"
+      "Linux"
     ],
     "runtimes": [
       "Common Language Runtime (.NET)"
     ],
-    "url": "https://learn.microsoft.com/en-us/dotnet/fsharp/"
+    "url": "https://learn.microsoft.com/en-us/dotnet/fsharp/",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://learn.microsoft.com/en-us/dotnet/fsharp/"
+    ],
+    "notes": "Browser support was removed from the default classification because it commonly depends on Fable or another compiler/toolchain rather than the core .NET implementation."
   },
   {
     "name": "Factor",
@@ -725,7 +834,11 @@
     "runtimes": [
       "Language-specific runtime"
     ],
-    "url": "https://factorcode.org"
+    "url": "https://factorcode.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://factorcode.org"
+    ]
   },
   {
     "name": "Fortran",
@@ -745,13 +858,17 @@
     "platforms": [
       "Windows",
       "macOS",
-      "Linux",
-      "Web Browser"
+      "Linux"
     ],
     "runtimes": [
       "Standalone executable"
     ],
-    "url": "https://fortran-lang.org"
+    "url": "https://fortran-lang.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://fortran-lang.org"
+    ],
+    "notes": "Browser support was removed from the default classification because it normally depends on a separate compiler-to-WebAssembly or JavaScript route rather than the core Fortran toolchain."
   },
   {
     "name": "Free Pascal",
@@ -778,7 +895,11 @@
     "runtimes": [
       "Standalone executable"
     ],
-    "url": "https://www.freepascal.org"
+    "url": "https://www.freepascal.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://www.freepascal.org"
+    ]
   },
   {
     "name": "Futhark",
@@ -803,7 +924,11 @@
     "runtimes": [
       "Standalone executable"
     ],
-    "url": "https://futhark-lang.org"
+    "url": "https://futhark-lang.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://futhark-lang.org"
+    ]
   },
   {
     "name": "Gleam",
@@ -829,7 +954,11 @@
       "BEAM (Erlang)",
       "JavaScript runtime"
     ],
-    "url": "https://gleam.run"
+    "url": "https://gleam.run",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://gleam.run"
+    ]
   },
   {
     "name": "Go",
@@ -848,15 +977,17 @@
     "platforms": [
       "Windows",
       "macOS",
-      "Linux",
-      "iOS",
-      "Android",
-      "Web Browser"
+      "Linux"
     ],
     "runtimes": [
       "Standalone executable"
     ],
-    "url": "https://go.dev"
+    "url": "https://go.dev",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://go.dev"
+    ],
+    "notes": "Mobile and browser support was removed from the default classification because it commonly depends on gomobile, GopherJS, or WebAssembly-specific toolchains rather than the core Go distribution."
   },
   {
     "name": "Groovy",
@@ -883,7 +1014,11 @@
     "runtimes": [
       "JVM (Java)"
     ],
-    "url": "https://groovy-lang.org"
+    "url": "https://groovy-lang.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://groovy-lang.org"
+    ]
   },
   {
     "name": "Haskell",
@@ -904,13 +1039,17 @@
     "platforms": [
       "Windows",
       "macOS",
-      "Linux",
-      "Web Browser"
+      "Linux"
     ],
     "runtimes": [
       "Standalone executable"
     ],
-    "url": "https://www.haskell.org"
+    "url": "https://www.haskell.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://www.haskell.org"
+    ],
+    "notes": "Browser support was removed from the default classification because GHCJS and similar browser toolchains are not the core Haskell implementation."
   },
   {
     "name": "Idris",
@@ -938,7 +1077,11 @@
       "Language-specific runtime",
       "JavaScript runtime"
     ],
-    "url": "https://www.idris-lang.org"
+    "url": "https://www.idris-lang.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://www.idris-lang.org"
+    ]
   },
   {
     "name": "Java",
@@ -960,14 +1103,17 @@
       "Windows",
       "macOS",
       "Linux",
-      "iOS",
-      "Android",
-      "Web Browser"
+      "Android"
     ],
     "runtimes": [
       "JVM (Java)"
     ],
-    "url": "https://dev.java"
+    "url": "https://dev.java",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://dev.java"
+    ],
+    "notes": "iOS and browser support was removed from the default classification because current Java SE does not provide those as ordinary first-class runtime targets; Android remains an established Java ecosystem."
   },
   {
     "name": "JavaScript",
@@ -997,7 +1143,11 @@
     "runtimes": [
       "Language-specific runtime"
     ],
-    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript"
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://developer.mozilla.org/en-US/docs/Web/JavaScript"
+    ]
   },
   {
     "name": "jq",
@@ -1021,7 +1171,11 @@
     "runtimes": [
       "Language-specific runtime"
     ],
-    "url": "https://jqlang.github.io/jq/"
+    "url": "https://jqlang.github.io/jq/",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://jqlang.github.io/jq/"
+    ]
   },
   {
     "name": "Julia",
@@ -1047,7 +1201,11 @@
     "runtimes": [
       "Language-specific runtime"
     ],
-    "url": "https://julialang.org"
+    "url": "https://julialang.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://julialang.org"
+    ]
   },
   {
     "name": "Kotlin",
@@ -1077,7 +1235,11 @@
       "Standalone executable",
       "JVM (Java)"
     ],
-    "url": "https://kotlinlang.org"
+    "url": "https://kotlinlang.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://kotlinlang.org"
+    ]
   },
   {
     "name": "Lean",
@@ -1097,13 +1259,17 @@
     "platforms": [
       "Windows",
       "macOS",
-      "Linux",
-      "Web Browser"
+      "Linux"
     ],
     "runtimes": [
       "Standalone executable"
     ],
-    "url": "https://lean-lang.org"
+    "url": "https://lean-lang.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://lean-lang.org"
+    ],
+    "notes": "Browser support was removed from the default classification because current Lean 4 browser support is not treated as a universal first-class target here."
   },
   {
     "name": "Lisp Flavoured Erlang",
@@ -1127,7 +1293,11 @@
     "runtimes": [
       "BEAM (Erlang)"
     ],
-    "url": "https://lfe.io"
+    "url": "https://lfe.io",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://lfe.io"
+    ]
   },
   {
     "name": "Lua",
@@ -1148,15 +1318,17 @@
     "platforms": [
       "Windows",
       "macOS",
-      "Linux",
-      "iOS",
-      "Android",
-      "Web Browser"
+      "Linux"
     ],
     "runtimes": [
       "Language-specific runtime"
     ],
-    "url": "https://www.lua.org"
+    "url": "https://www.lua.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://www.lua.org"
+    ],
+    "notes": "Mobile and browser support was removed from the default classification because it usually depends on embedding or third-party Lua virtual machines compiled to JavaScript or WebAssembly."
   },
   {
     "name": "MIPS Assembly",
@@ -1180,7 +1352,12 @@
     "runtimes": [
       "Standalone executable"
     ],
-    "url": "https://www.mips.com/products/architectures/mips-architecture/"
+    "url": "https://mips.com/products/",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://mips.com/products/"
+    ],
+    "notes": "The old architecture-documentation URL is no longer live. This links to the current official MIPS organization site and deliberately does not claim that it is an ISA reference manual."
   },
   {
     "name": "MoonScript",
@@ -1205,7 +1382,11 @@
     "runtimes": [
       "Language-specific runtime"
     ],
-    "url": "https://moonscript.org"
+    "url": "https://moonscript.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://moonscript.org"
+    ]
   },
   {
     "name": "Nim",
@@ -1227,15 +1408,17 @@
     "platforms": [
       "Windows",
       "macOS",
-      "Linux",
-      "iOS",
-      "Android",
-      "Web Browser"
+      "Linux"
     ],
     "runtimes": [
       "Standalone executable"
     ],
-    "url": "https://nim-lang.org"
+    "url": "https://nim-lang.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://nim-lang.org"
+    ],
+    "notes": "Mobile and browser targets were removed from the default classification because they depend on target-specific toolchains rather than a universal first-class runtime claim."
   },
   {
     "name": "Objective-C",
@@ -1259,7 +1442,11 @@
     "runtimes": [
       "Standalone executable"
     ],
-    "url": "https://developer.apple.com/documentation/objectivec"
+    "url": "https://developer.apple.com/documentation/objectivec",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://developer.apple.com/documentation/objectivec"
+    ]
   },
   {
     "name": "OCaml",
@@ -1286,7 +1473,11 @@
     "runtimes": [
       "Standalone executable"
     ],
-    "url": "https://ocaml.org"
+    "url": "https://ocaml.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://ocaml.org"
+    ]
   },
   {
     "name": "Odin",
@@ -1310,7 +1501,11 @@
     "runtimes": [
       "Standalone executable"
     ],
-    "url": "https://odin-lang.org"
+    "url": "https://odin-lang.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://odin-lang.org"
+    ]
   },
   {
     "name": "Perl",
@@ -1337,7 +1532,11 @@
     "runtimes": [
       "Language-specific runtime"
     ],
-    "url": "https://www.perl.org"
+    "url": "https://www.perl.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://www.perl.org"
+    ]
   },
   {
     "name": "Pharo",
@@ -1362,7 +1561,11 @@
     "runtimes": [
       "Language-specific runtime"
     ],
-    "url": "https://pharo.org"
+    "url": "https://pharo.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://pharo.org"
+    ]
   },
   {
     "name": "PHP",
@@ -1390,7 +1593,11 @@
     "runtimes": [
       "Language-specific runtime"
     ],
-    "url": "https://www.php.net"
+    "url": "https://www.php.net",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://www.php.net"
+    ]
   },
   {
     "name": "PowerShell",
@@ -1415,7 +1622,11 @@
     "runtimes": [
       "Common Language Runtime (.NET)"
     ],
-    "url": "https://learn.microsoft.com/en-us/powershell/"
+    "url": "https://learn.microsoft.com/en-us/powershell/",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://learn.microsoft.com/en-us/powershell/"
+    ]
   },
   {
     "name": "Prolog",
@@ -1435,13 +1646,17 @@
     "platforms": [
       "Windows",
       "macOS",
-      "Linux",
-      "Web Browser"
+      "Linux"
     ],
     "runtimes": [
       "Language-specific runtime"
     ],
-    "url": "https://www.swi-prolog.org"
+    "url": "https://www.swi-prolog.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://www.swi-prolog.org"
+    ],
+    "notes": "Browser support was removed from the default classification because browser execution usually depends on a separate JavaScript/WebAssembly port or a server-side Pengines deployment rather than the core SWI-Prolog runtime."
   },
   {
     "name": "PureScript",
@@ -1466,7 +1681,11 @@
     "runtimes": [
       "Language-specific runtime"
     ],
-    "url": "https://purescript.org"
+    "url": "https://purescript.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://purescript.org"
+    ]
   },
   {
     "name": "Pyret",
@@ -1489,7 +1708,11 @@
     "runtimes": [
       "Language-specific runtime"
     ],
-    "url": "https://pyret.org"
+    "url": "https://pyret.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://pyret.org"
+    ]
   },
   {
     "name": "Python",
@@ -1512,15 +1735,17 @@
     "platforms": [
       "Windows",
       "macOS",
-      "Linux",
-      "iOS",
-      "Android",
-      "Web Browser"
+      "Linux"
     ],
     "runtimes": [
       "Language-specific runtime"
     ],
-    "url": "https://www.python.org"
+    "url": "https://www.python.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://www.python.org"
+    ],
+    "notes": "Mobile and browser support was removed from the default classification because it normally depends on third-party ports, embedded interpreters, or browser-specific runtimes rather than the standard CPython distribution."
   },
   {
     "name": "R",
@@ -1547,7 +1772,11 @@
     "runtimes": [
       "Language-specific runtime"
     ],
-    "url": "https://www.r-project.org"
+    "url": "https://www.r-project.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://www.r-project.org"
+    ]
   },
   {
     "name": "Racket",
@@ -1571,13 +1800,17 @@
     "platforms": [
       "Windows",
       "macOS",
-      "Linux",
-      "Web Browser"
+      "Linux"
     ],
     "runtimes": [
       "Language-specific runtime"
     ],
-    "url": "https://racket-lang.org"
+    "url": "https://racket-lang.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://racket-lang.org"
+    ],
+    "notes": "Browser support was removed from the default classification because it normally depends on RacketScript or another separate browser toolchain rather than the core Racket distribution."
   },
   {
     "name": "Raku",
@@ -1605,7 +1838,11 @@
     "runtimes": [
       "Language-specific runtime"
     ],
-    "url": "https://raku.org"
+    "url": "https://raku.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://raku.org"
+    ]
   },
   {
     "name": "ReasonML",
@@ -1625,14 +1862,18 @@
     "platforms": [
       "Windows",
       "macOS",
-      "Linux",
-      "Web Browser"
+      "Linux"
     ],
     "runtimes": [
       "Standalone executable",
       "Language-specific runtime"
     ],
-    "url": "https://reasonml.github.io"
+    "url": "https://reasonml.github.io",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://reasonml.github.io"
+    ],
+    "notes": "Browser support was removed from the default classification because Reason is a syntax/toolchain family commonly targeting JavaScript through separate OCaml tooling, not a universal core-runtime target."
   },
   {
     "name": "Red",
@@ -1659,7 +1900,11 @@
       "Standalone executable",
       "Language-specific runtime"
     ],
-    "url": "https://www.red-lang.org"
+    "url": "https://www.red-lang.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://www.red-lang.org"
+    ]
   },
   {
     "name": "Roc",
@@ -1678,13 +1923,17 @@
     "platforms": [
       "Windows",
       "macOS",
-      "Linux",
-      "Web Browser"
+      "Linux"
     ],
     "runtimes": [
       "Standalone executable"
     ],
-    "url": "https://www.roc-lang.org"
+    "url": "https://www.roc-lang.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://www.roc-lang.org"
+    ],
+    "notes": "Browser support was removed from the default classification because a browser target is not treated as a universal first-class target in the reviewed Roc implementation."
   },
   {
     "name": "Ruby",
@@ -1705,14 +1954,17 @@
     "platforms": [
       "Windows",
       "macOS",
-      "Linux",
-      "iOS",
-      "Android"
+      "Linux"
     ],
     "runtimes": [
       "Language-specific runtime"
     ],
-    "url": "https://www.ruby-lang.org"
+    "url": "https://www.ruby-lang.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://www.ruby-lang.org"
+    ],
+    "notes": "RubyMotion-based mobile support was removed from the default classification because RubyMotion is a third-party commercial toolchain, not mainline Ruby."
   },
   {
     "name": "Rust",
@@ -1741,7 +1993,11 @@
     "runtimes": [
       "Standalone executable"
     ],
-    "url": "https://www.rust-lang.org"
+    "url": "https://www.rust-lang.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://www.rust-lang.org"
+    ]
   },
   {
     "name": "Scala",
@@ -1763,13 +2019,17 @@
       "Windows",
       "macOS",
       "Linux",
-      "Android",
       "Web Browser"
     ],
     "runtimes": [
       "JVM (Java)"
     ],
-    "url": "https://www.scala-lang.org"
+    "url": "https://www.scala-lang.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://www.scala-lang.org"
+    ],
+    "notes": "Android support was removed from the default classification because the route depends on community/toolchain support rather than the core Scala distribution."
   },
   {
     "name": "Scheme",
@@ -1790,14 +2050,18 @@
     "platforms": [
       "Windows",
       "macOS",
-      "Linux",
-      "Web Browser"
+      "Linux"
     ],
     "runtimes": [
       "Standalone executable",
       "Language-specific runtime"
     ],
-    "url": "https://www.scheme.org"
+    "url": "https://www.scheme.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://www.scheme.org"
+    ],
+    "notes": "Browser support was removed from the default classification because it varies by Scheme implementation and usually depends on a separate JavaScript or WebAssembly port."
   },
   {
     "name": "SQLite",
@@ -1824,7 +2088,11 @@
     "runtimes": [
       "Language-specific runtime"
     ],
-    "url": "https://www.sqlite.org"
+    "url": "https://www.sqlite.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://www.sqlite.org"
+    ]
   },
   {
     "name": "Standard ML",
@@ -1850,7 +2118,11 @@
       "Standalone executable",
       "Language-specific runtime"
     ],
-    "url": "https://smlfamily.github.io"
+    "url": "https://smlfamily.github.io",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://smlfamily.github.io"
+    ]
   },
   {
     "name": "Swift",
@@ -1872,13 +2144,17 @@
       "Windows",
       "macOS",
       "Linux",
-      "iOS",
-      "Web Browser"
+      "iOS"
     ],
     "runtimes": [
       "Standalone executable"
     ],
-    "url": "https://www.swift.org"
+    "url": "https://www.swift.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://www.swift.org"
+    ],
+    "notes": "Browser support was removed from the default classification because SwiftWasm is a separate toolchain and not the core Swift platform target."
   },
   {
     "name": "Tcl",
@@ -1904,7 +2180,11 @@
     "runtimes": [
       "Language-specific runtime"
     ],
-    "url": "https://www.tcl-lang.org"
+    "url": "https://www.tcl-lang.org/about/language.html",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://www.tcl-lang.org/about/language.html"
+    ]
   },
   {
     "name": "TypeScript",
@@ -1927,15 +2207,17 @@
       "Windows",
       "macOS",
       "Linux",
-      "iOS",
-      "Android",
       "Web Browser"
     ],
     "runtimes": [
-      "JavaScript runtime",
-      "Language-specific runtime"
+      "JavaScript runtime"
     ],
-    "url": "https://www.typescriptlang.org"
+    "url": "https://www.typescriptlang.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://www.typescriptlang.org"
+    ],
+    "notes": "TypeScript is classified as compiling to JavaScript and running in JavaScript runtimes; mobile platform tags were removed because the mobile host/runtime is not TypeScript itself."
   },
   {
     "name": "Uiua",
@@ -1960,7 +2242,11 @@
     "runtimes": [
       "Language-specific runtime"
     ],
-    "url": "https://uiua.org"
+    "url": "https://uiua.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://uiua.org"
+    ]
   },
   {
     "name": "Unison",
@@ -1985,7 +2271,11 @@
     "runtimes": [
       "Language-specific runtime"
     ],
-    "url": "https://unison-lang.org"
+    "url": "https://unison-lang.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://unison-lang.org"
+    ]
   },
   {
     "name": "V",
@@ -2006,15 +2296,17 @@
     "platforms": [
       "Windows",
       "macOS",
-      "Linux",
-      "iOS",
-      "Android",
-      "Web Browser"
+      "Linux"
     ],
     "runtimes": [
       "Standalone executable"
     ],
-    "url": "https://vlang.io"
+    "url": "https://vlang.io",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://vlang.io"
+    ],
+    "notes": "Mobile and browser targets were removed from the default classification to avoid presenting experimental or toolchain-dependent targets as universal platform support."
   },
   {
     "name": "Vim script",
@@ -2038,7 +2330,11 @@
     "runtimes": [
       "Language-specific runtime"
     ],
-    "url": "https://vimhelp.org"
+    "url": "https://vimhelp.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://vimhelp.org"
+    ]
   },
   {
     "name": "Visual Basic",
@@ -2064,7 +2360,11 @@
     "runtimes": [
       "Common Language Runtime (.NET)"
     ],
-    "url": "https://learn.microsoft.com/en-us/dotnet/visual-basic/"
+    "url": "https://learn.microsoft.com/en-us/dotnet/visual-basic/",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://learn.microsoft.com/en-us/dotnet/visual-basic/"
+    ]
   },
   {
     "name": "WebAssembly",
@@ -2089,9 +2389,14 @@
       "Web Browser"
     ],
     "runtimes": [
-      "Language-specific runtime"
+      "WebAssembly runtime"
     ],
-    "url": "https://webassembly.org"
+    "url": "https://webassembly.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://webassembly.org"
+    ],
+    "notes": "WebAssembly is a portable bytecode format executed by WebAssembly runtimes; it is not classified as using a language-specific runtime."
   },
   {
     "name": "Wren",
@@ -2115,7 +2420,11 @@
     "runtimes": [
       "Language-specific runtime"
     ],
-    "url": "https://wren.io"
+    "url": "https://wren.io",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://wren.io"
+    ]
   },
   {
     "name": "x86-64 Assembly",
@@ -2139,7 +2448,11 @@
     "runtimes": [
       "Standalone executable"
     ],
-    "url": "https://www.felixcloutier.com/x86/"
+    "url": "https://www.felixcloutier.com/x86/",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://www.felixcloutier.com/x86/"
+    ]
   },
   {
     "name": "YAMLScript",
@@ -2164,7 +2477,11 @@
     "runtimes": [
       "Language-specific runtime"
     ],
-    "url": "https://yamlscript.org"
+    "url": "https://yamlscript.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://yamlscript.org"
+    ]
   },
   {
     "name": "Zig",
@@ -2183,14 +2500,16 @@
     "platforms": [
       "Windows",
       "macOS",
-      "Linux",
-      "iOS",
-      "Android",
-      "Web Browser"
+      "Linux"
     ],
     "runtimes": [
       "Standalone executable"
     ],
-    "url": "https://ziglang.org"
+    "url": "https://ziglang.org",
+    "reviewed": "2026-08-23",
+    "sources": [
+      "https://ziglang.org"
+    ],
+    "notes": "Mobile and browser targets were removed from the default classification because they generally depend on target-specific toolchains or WebAssembly workflows rather than the core Zig target set."
   }
 ]

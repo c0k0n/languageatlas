@@ -4,9 +4,7 @@ A small, offline-friendly field guide to 83 programming languages. Filter them b
 kind, paradigm, typing, execution mode, platform, and runtime — then click any
 language to see its full trait sheet.
 
-Built as a single static page. No frameworks, no build step, no dependencies,
-no accounts, no tracking. Open it, and it just works. A service worker caches
-the app for true offline use after the first visit.
+Built as a dependency-free static app. No framework, backend, accounts, or in-app advertising are required. The app works offline after its first visit through a service worker. Cloudflare Web Analytics is enabled on the deployment to measure aggregate page-performance and usage metrics; see the in-app privacy note for details.
 
 Live at [https://languageatlas.pages.dev](https://languageatlas.pages.dev).
 
@@ -51,10 +49,10 @@ nobody should pick a language from a filter UI alone, including this one.)
 
 ## How the data works
 
-- **Source of truth:** `data.json` — one entry per language, each with an optional
-  `url` field linking to its official homepage.
-- **Reference notes:** `data/` contains the original working lists (`languageslist.txt`, `optionslist.txt`).
-- **Classification date:** August 2026. Languages change; this dataset is a snapshot, not a promise.
+- **Source of truth:** `dist/data.json` — one entry per language with trait arrays, an HTTPS source URL, a review date, and source metadata.
+- **Maintenance tooling:** `tools/update-data.mjs` applies conservative source and taxonomy updates; `tools/validate-data.mjs` validates the dataset before deployment.
+- **Review metadata:** Every entry records `reviewed`, `sources`, and optional `notes`. The classifications describe documented implementations and common usage, not every theoretical capability.
+- **Classification date:** 23 August 2026. Languages change; this dataset is a reviewed snapshot, not a promise.
 
 A few honest caveats about the labels:
 
@@ -102,31 +100,42 @@ python3 -m http.server 8000
 # then open http://localhost:8000
 ```
 
-That's it. No `npm install`, no config, no build.
+For repository checks:
+
+```sh
+node tools/validate-data.mjs
+node --test test/*.test.mjs
+node --check dist/index.js
+```
+
+No `npm install` or build step is required.
 
 ## Project layout
 
 ```
-index.html      Page structure, dialogs, comparison panel, and preload link
+index.html      Page structure, dialogs, comparison panel, privacy note, and preload link
 index.css       All styling (dark/light themes, responsive, reduced-motion, contrast)
-index.js        Filtering, comparison, focus trap, theme — vanilla JS
-data.json       The dataset (83 languages, one entry each)
-sw.js           Service worker with versioned cache for offline use
+index.js        Filtering, comparison, focus management, theme, and offline updates — vanilla JS
+data.json       The reviewed dataset (83 languages, one entry each)
+sw.js           Service worker with release-versioned cache for offline use
 manifest.json   Web app manifest for PWA installability
-icon.svg        App icon (favicon and PWA icon)
-data/           Original working notes (not shipped)
-_headers        Security + crawling headers, applied by Cloudflare Pages
+icon.svg        App icon (favicon and vector PWA icon)
+icon-192.png    Standard small PWA icon
+icon-512.png    Standard large PWA icon
+icon-maskable.png  Maskable PWA icon
+tools/          Repeatable data-maintenance and validation scripts
+test/           Dependency-free Node test suite
+languages/      Generated crawlable detail pages for each language
+_headers        Security + crawling headers, including Cloudflare Analytics CSP
 robots.txt      Search-engine hints for languageatlas.pages.dev
-sitemap.xml     Single-page sitemap for languageatlas.pages.dev
+sitemap.xml     Sitemap for the atlas and generated language pages
 llms.txt        Machine-readable site brief for AI agents, per the llms.txt spec
+data-sources.md Source-review policy and current authoritative-source notes
 ```
 
 ## Deploying
 
-Any static host works. The files deploy as-is — copy `index.html`, `index.css`,
-`index.js`, `data.json`, `sw.js`, `manifest.json`, `icon.svg`, `robots.txt`,
-`sitemap.xml`, and `llms.txt` to the docroot. The live site runs on Cloudflare
-Pages.
+Any static host works. The files deploy as-is — copy the complete `dist/` directory to the docroot, including the generated `languages/` pages and PNG PWA icons. The live site runs on Cloudflare Pages with Cloudflare Web Analytics enabled.
 
 The `_headers` file is Cloudflare Pages-specific: it applies the security and
 crawling headers (CSP, `X-Frame-Options`, `nosniff`, `X-Robots-Tag`, and
@@ -144,7 +153,7 @@ elsewhere, set the equivalent headers in that host's config.
   elements, no fake `role="button"` containers, no inline event handlers
   (everything survives the strict CSP).
 - The comparison table uses proper `scope="col"` / `scope="row"` header cells
-  so screen readers can map each cell to its language and trait.
+so screen readers can map each cell to its language and trait, and highlights rows where selected values differ.
 - Filter group titles are styled `<span>`s inside the collapse toggle buttons —
   headings stay headings, buttons stay buttons.
 - Arrow keys navigate within filter groups, and the search field matches against
@@ -152,8 +161,7 @@ elsewhere, set the equivalent headers in that host's config.
   runtimes) — not just the name. Search terms are highlighted in the result cards.
   Search text is memoized per language so filtering and per-option counts stay
   cheap.
-- Right-click (desktop) or long-press (mobile) a filter option to exclude it.
-  Excluded options are tracked in the URL and shown with strikethrough styling.
+- Every filter option has an explicit `NOT` control for keyboard and touch users. Right-click (desktop) or long-press (mobile) remains available as a shortcut. Excluded options are tracked in the URL and shown with strikethrough styling.
 - Filter sections are collapsible with a chevron indicator, and collapsed state
   persists in localStorage. Options within each section are sorted by match count
   so the most relevant choices appear first.
@@ -169,30 +177,25 @@ elsewhere, set the equivalent headers in that host's config.
 - Theme transitions are coordinated across body, hero, filters, results, footer,
   and dialogs (300ms ease) so switching between dark and light modes feels smooth
   rather than jarring.
-- The dataset is validated in-browser on load: every entry must have all five
-  trait groups plus a kind, non-empty values, and values that exist in the filter
-  lists. Broken data fails loudly instead of rendering half a page.
-- A service worker with versioned cache precaches the app shell, data, manifest,
-  and icon, making the page fully functional offline after the first visit. Old
-  caches are automatically cleaned up on activation. A web app manifest
-  (`manifest.json` with `id`, `scope`, and an SVG icon) enables PWA
-  installability.
+- The dataset is validated in CI and in-browser on load: every entry must have all five
+  trait groups plus a kind, non-empty values, allowed values, an HTTPS source URL,
+  a review date, and at least one HTTPS source. Broken data fails loudly instead of
+  rendering half a page.
+- A service worker with a release-versioned cache precaches the app shell, data, manifest,
+  icons, and generated detail pages, making the page functional offline after the first visit.
+  Old caches are cleaned up on activation, and a visible update prompt appears when a new version
+  is ready. A web app manifest with SVG, PNG, and maskable icons improves PWA installability.
 - `data.json` is preloaded via `<link rel="preload">` to start fetching the
   dataset as early as possible.
 - Headings use `text-wrap: balance` for better visual rhythm on wider viewports.
 - Comparison lets users select up to 5 languages via the + button on each card.
-  A comparison bar shows selected languages with remove buttons, and a
-  side-by-side trait table is available below the grid. The comparison panel is
-  keyboard-accessible and announces selection changes to screen readers.
+  A comparison bar shows selected languages with remove buttons, the selection is
+  shareable in the URL, and a side-by-side trait table highlights differences.
+  The comparison panel is keyboard-accessible and announces selection changes to screen readers.
 - A `@media print` stylesheet hides the UI chrome and outputs a clean reference
   card of the current filtered view.
-- JSON-LD structured data is included for search engine understanding.
-- `data.json` is the only thing you need to touch to add a language — the page
-  count updates itself. Each language can optionally include a `url` field for
-  its official homepage, which appears on the card and in the detail dialog.
-  The filter vocabulary lives once in `index.js` (mirrored by the working notes
-  in `data/optionslist.txt`), and the in-browser validation rejects any data
-  value that isn't in that vocabulary.
+- JSON-LD structured data is included for search engine understanding, and generated `/languages/<slug>/` pages provide crawlable detail pages for individual entries.
+- `data.json` is the dataset you edit to add or update a language. Each language must include an HTTPS `url`, a `reviewed` date, and at least one HTTPS `sources` entry; optional `notes` explain implementation-specific caveats. The page count updates itself. The filter vocabulary lives once in `index.js`, and both CI and in-browser validation reject values outside that vocabulary.
 
 ## License
 

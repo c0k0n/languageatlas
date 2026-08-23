@@ -1,20 +1,54 @@
-name: Deploy to Cloudflare Pages
+name: Validate and deploy to Cloudflare Pages
 
 on:
   push:
     branches: [master]
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
-  deployments: write
+
+defaults:
+  run:
+    shell: bash
 
 concurrency:
   group: pages-deploy
   cancel-in-progress: true
 
 jobs:
+  validate:
+    name: Validate static app
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+
+      - name: Validate dataset
+        run: node tools/validate-data.mjs
+
+      - name: Regenerate static pages and service worker
+        run: node tools/generate-pages.mjs
+
+      - name: Verify generated files are committed
+        run: git diff --exit-code -- dist/data.json dist/sitemap.xml dist/sw.js dist/languages
+
+      - name: Run regression tests
+        run: node --test test/*.test.mjs
+
+      - name: Check JavaScript syntax
+        run: node --check dist/index.js
+
   deploy:
+    name: Deploy to Cloudflare Pages
+    needs: validate
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment:
       name: Production
