@@ -1,7 +1,6 @@
-# Language Atlas — https://languageatlas.pages.dev
-# Single static page, nothing to block, everything is public.
-
+# Language Atlas is a public static site. The atlas and generated language pages are crawlable.
 User-agent: *
 Allow: /
+Disallow: /404.html
 
 Sitemap: https://languageatlas.pages.dev/sitemap.xml

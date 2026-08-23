@@ -33,7 +33,7 @@ options show with a strikethrough and coral styling, and appear in the active
 filter bar as "NOT Paradigm: Object-oriented." Filter sections are collapsible
 (sidebar state is remembered), options sort by match count so the most common
 choices float to the top, and search highlights matching text in the result
-cards. Each language card also links to its official homepage.
+cards. Each language card is one clear link to its crawlable detail page, with a separate official-homepage link for the source.
 
 Hit the **+** button on any language card to add it to a comparison (up to 5).
 A comparison bar appears showing your selected languages, and a side-by-side
@@ -126,9 +126,10 @@ icon-maskable.png  Maskable PWA icon
 tools/          Repeatable data-maintenance and validation scripts
 test/           Dependency-free Node test suite
 languages/      Generated crawlable detail pages for each language
+404.html        Branded noindex not-found page
 _headers        Security + crawling headers, including Cloudflare Analytics CSP
-robots.txt      Search-engine hints for languageatlas.pages.dev
-sitemap.xml     Sitemap for the atlas and generated language pages
+robots.txt      Search-engine directives and sitemap location
+sitemap.xml     Enriched sitemap for the atlas and generated language pages
 llms.txt        Machine-readable site brief for AI agents, per the llms.txt spec
 data-sources.md Source-review policy and current authoritative-source notes
 ```
@@ -148,10 +149,7 @@ elsewhere, set the equivalent headers in that host's config.
   focus states, dialogs with proper labelling, `prefers-reduced-motion` respected,
   `prefers-contrast` for high-contrast users, live region on the result count,
   and an `aria-keyshortcuts` hint for the "/" search shortcut.
-- Language cards are `<article>`s with a real `<button>` title for the trait
-  dialog, plus sibling compare and homepage controls — no nested interactive
-  elements, no fake `role="button"` containers, no inline event handlers
-  (everything survives the strict CSP).
+- Language results use semantic `<ul>`/`<li>` content with one primary detail link, a separate official-source link, and a comparison button — no nested interactive elements, no fake `role="button"` containers, and no inline event handlers (everything survives the strict CSP).
 - The comparison table uses proper `scope="col"` / `scope="row"` header cells
 so screen readers can map each cell to its language and trait, and highlights rows where selected values differ.
 - Filter group titles are styled `<span>`s inside the collapse toggle buttons —
@@ -194,7 +192,7 @@ so screen readers can map each cell to its language and trait, and highlights ro
   The comparison panel is keyboard-accessible and announces selection changes to screen readers.
 - A `@media print` stylesheet hides the UI chrome and outputs a clean reference
   card of the current filtered view.
-- JSON-LD structured data is included for search engine understanding, and generated `/languages/<slug>/` pages provide crawlable detail pages for individual entries.
+- JSON-LD structured data is included for search engine understanding, generated `/languages/<slug>/` pages provide crawlable detail pages for individual entries, and `404.html` provides a branded noindex fallback.
 - `data.json` is the dataset you edit to add or update a language. Each language must include an HTTPS `url`, a `reviewed` date, and at least one HTTPS `sources` entry; optional `notes` explain implementation-specific caveats. The page count updates itself. The filter vocabulary lives once in `index.js`, and both CI and in-browser validation reject values outside that vocabulary.
 
 ## License

@@ -222,6 +222,80 @@ button {
 }
 
 
+.not-found-shell {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: clamp(24px, 6vw, 96px);
+    background: radial-gradient(circle at 82% 18%, rgba(216, 250, 99, .13), transparent 26%), linear-gradient(135deg, #101c1d, #162b2d 68%, #1d3b3b);
+}
+
+.not-found-card {
+    width: min(680px, 100%);
+    padding: clamp(28px, 6vw, 64px);
+    border: 1px solid var(--line);
+    background: rgba(22, 38, 40, .88);
+    box-shadow: 0 28px 80px rgba(0, 0, 0, .28);
+}
+
+.not-found-card h1 {
+    max-width: 600px;
+    margin: 0 0 20px;
+    color: var(--ink);
+    font-size: clamp(48px, 9vw, 96px);
+}
+
+.not-found-card p:not(.eyebrow) {
+    max-width: 520px;
+    color: var(--body-copy);
+    font-size: clamp(15px, 2vw, 18px);
+    line-height: 1.7;
+}
+
+.not-found-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    padding: 11px 14px;
+    color: #102021;
+    background: var(--lime);
+    border-radius: 3px;
+    font: 500 11px var(--mono);
+    text-decoration: none;
+    transition: transform .16s ease, background .16s ease;
+}
+
+.not-found-link:hover {
+    background: #c8eb52;
+    transform: translateY(-1px);
+}
+
+.not-found-link:focus-visible {
+    outline: 2px solid var(--lime);
+    outline-offset: 4px;
+}
+
+@media (prefers-color-scheme: light) {
+    .not-found-shell {
+        background: radial-gradient(circle at 82% 18%, rgba(181, 227, 58, .2), transparent 26%), linear-gradient(135deg, #dcece2, #edf3ef 68%, #d6e8e5);
+    }
+
+    .not-found-card {
+        border-color: rgba(18, 48, 44, .16);
+        background: rgba(246, 248, 245, .9);
+        box-shadow: 0 28px 80px rgba(18, 48, 44, .13);
+    }
+
+    .not-found-card h1 {
+        color: #152322;
+    }
+
+    .not-found-card p:not(.eyebrow) {
+        color: #31443e;
+    }
+}
+
 .hero {
     min-height: 480px;
     padding: 28px clamp(24px, 6vw, 94px) 70px;
@@ -486,20 +560,22 @@ h2 {
 }
 
 .option-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
 }
 
 .option-control {
-    display: inline-flex;
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: stretch;
-    gap: 3px;
+    gap: 8px;
 }
 
 .exclude-toggle {
-    min-width: 34px;
-    padding: 5px 6px;
+    min-width: 48px;
+    padding: 5px 7px;
     color: var(--muted);
     border: 1px solid transparent;
     border-radius: 3px;
@@ -549,9 +625,11 @@ h2 {
 
 .option {
     appearance: none;
+    width: 100%;
     min-width: 0;
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 7px;
     color: #b9c7c2;
     border: 1px solid rgba(220, 239, 233, .16);
@@ -616,28 +694,50 @@ body.light mark {
     background: rgba(181, 227, 58, .25);
 }
 
-.card-link {
-    color: var(--muted);
+.card-main-link {
+    display: block;
+    min-height: 100%;
+    padding-bottom: 2px;
+    color: inherit;
     text-decoration: none;
-    font-size: 13px;
-    margin-left: auto;
-    margin-right: 6px;
-    padding: 6px;
-    min-width: 48px;
-    min-height: 48px;
+}
+
+.card-main-link:focus-visible {
+    outline: 0;
+}
+
+.card-main-link:focus-visible .card-top {
+    outline: 2px solid var(--lime);
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+
+.card-link {
+    position: absolute;
+    right: 16px;
+    bottom: 14px;
+    z-index: 2;
     display: inline-flex;
     align-items: center;
-    justify-content: center;
+    min-height: 28px;
+    padding: 5px 0 5px 8px;
+    color: var(--blue);
+    text-decoration: none;
+    font: 500 9px var(--mono);
+    letter-spacing: .04em;
+    text-transform: uppercase;
     transition: color .15s ease;
 }
 
 .card-link:hover {
     color: var(--lime);
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 .card-link:focus-visible {
     outline: 2px solid var(--lime);
-    outline-offset: 2px;
+    outline-offset: 3px;
     border-radius: 2px;
 }
 
@@ -807,10 +907,8 @@ body.light mark {
 .language-card {
     position: relative;
     min-height: 171px;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 19px;
+    display: block;
+    padding: 19px 19px 58px;
     color: var(--ink);
     border-right: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
@@ -874,19 +972,15 @@ body.light mark {
 }
 
 .card-title {
-    flex: 1;
+    display: block;
     min-width: 0;
-    border: 0;
-    padding: 0;
-    background: transparent;
     color: var(--ink);
     font: 600 19px/1.15 var(--serif);
     letter-spacing: -.03em;
     text-align: left;
-    cursor: pointer;
 }
 
-.card-title:hover {
+.card-main-link:hover .card-title {
     color: var(--lime);
 }
 
@@ -896,9 +990,10 @@ body.light mark {
 }
 
 .kind {
+    display: block;
     color: var(--muted);
     font: 10px var(--mono);
-    margin: 7px 0 auto;
+    margin: 7px 0 0;
     text-transform: uppercase;
     letter-spacing: .05em;
 }
@@ -924,22 +1019,6 @@ body.light mark {
 
 .tag:nth-child(3) {
     color: var(--coral);
-}
-
-.card-detail-link {
-    align-self: center;
-    color: var(--blue);
-    font: 500 9px var(--mono);
-    text-decoration: none;
-    text-transform: uppercase;
-    letter-spacing: .04em;
-    white-space: nowrap;
-}
-
-.card-detail-link:hover {
-    color: var(--lime);
-    text-decoration: underline;
-    text-underline-offset: 3px;
 }
 
 .empty-state {
@@ -1196,7 +1275,7 @@ body.light mark {
     background: rgba(220, 239, 233, .03);
 }
 
-footer {
+.page-shell > footer {
     display: flex;
     justify-content: space-between;
     gap: 18px;
@@ -1208,7 +1287,7 @@ footer {
     transition: background .3s ease;
 }
 
-footer button {
+.page-shell > footer button {
     padding: 0;
     color: var(--blue);
     border: 0;
@@ -1318,7 +1397,7 @@ body.light .filters {
     background: #e5efe9;
 }
 
-body.light footer {
+body.light .page-shell > footer {
     background: #d9e6df;
 }
 
@@ -1466,20 +1545,31 @@ body.light .compare-table tbody tr:hover {
     }
 
     .exclude-toggle {
-        min-width: 32px;
-        padding-left: 4px;
-        padding-right: 4px;
+        min-width: 44px;
+        padding-left: 5px;
+        padding-right: 5px;
+    }
+
+    .results-topline {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .results-controls {
+        width: 100%;
+        justify-content: space-between;
     }
 
     .search {
-        width: 48%;
+        width: min(100%, 360px);
     }
 
     .results-topline h2 {
         font-size: 23px;
     }
 
-    footer span:nth-child(2) {
+    .page-shell > footer span:nth-child(2) {
         display: none;
     }
 }
@@ -1488,6 +1578,15 @@ body.light .compare-table tbody tr:hover {
     .detail-page {
         padding-top: 28px;
         padding-bottom: 52px;
+    }
+
+    .not-found-shell {
+        place-items: start center;
+        padding: 20px;
+    }
+
+    .not-found-card {
+        padding: 28px 22px;
     }
 
     .detail-back {
@@ -1546,10 +1645,6 @@ body.light .compare-table tbody tr:hover {
         display: none;
     }
 
-    .card-detail-link {
-        display: none;
-    }
-
     .hero {
         padding-left: 20px;
         padding-right: 20px;
@@ -1570,16 +1665,21 @@ body.light .compare-table tbody tr:hover {
     }
 
     .results-topline {
-        align-items: end;
+        align-items: stretch;
+        gap: 16px;
     }
 
     .results-controls {
-        justify-content: flex-start;
+        width: 100%;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
         gap: 12px;
     }
 
     .search {
-        height: 32px;
+        width: 100%;
+        height: 36px;
     }
 
     .sort select {
@@ -1600,7 +1700,7 @@ body.light .compare-table tbody tr:hover {
         border-left: 1px solid var(--line);
     }
 
-    footer {
+    .page-shell > footer {
         padding: 16px 20px;
     }
 
@@ -1647,7 +1747,7 @@ body.light .compare-table tbody tr:hover {
     .results-topline,
     .active-filters,
     .empty-state,
-    footer,
+    .page-shell > footer,
     dialog,
     .card-arrow,
     .card-link,

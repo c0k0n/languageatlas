@@ -58,11 +58,7 @@
     search: document.querySelector('#search-input'),
     sort: document.querySelector('#sort-select'),
     dialog: document.querySelector('#method-dialog'),
-    details: document.querySelector('#details-dialog'),
     privacy: document.querySelector('#privacy-dialog'),
-    detailsTitle: document.querySelector('#details-title'),
-    detailsKind: document.querySelector('#details-kind'),
-    detailsList: document.querySelector('#details-list'),
     heroCount: document.querySelector('#hero-count'),
     theme: document.querySelector('#theme-toggle'),
     comparePanel: document.querySelector('#compare-panel'),
@@ -160,17 +156,19 @@
     const visibleTags = allTags.slice(0, 3);
     const moreCount = allTags.length - visibleTags.length;
     const query = state.search.trim();
-    const link = normalizeUrl(language.url)
-      ? `<a class="card-link" href="${safe(language.url)}" target="_blank" rel="noopener noreferrer" aria-label="${safe(language.name)} homepage">↗</a>`
+    const homeLink = normalizeUrl(language.url)
+      ? `<a class="card-link" href="${safe(language.url)}" target="_blank" rel="noopener noreferrer" aria-label="${safe(language.name)} official homepage">Official site ↗</a>`
       : '';
     const isCompared = state.comparedLanguages.has(language.name);
-    const detailLink = `<a class="card-detail-link" href="languages/${slugify(language.name)}/" aria-label="Open ${safe(language.name)} detail page">Details</a>`;
-    return `<article class="language-card${isCompared ? ' compare-selected' : ''}" data-language="${safe(language.name)}">
+    return `<li class="language-card${isCompared ? ' compare-selected' : ''}" data-language="${safe(language.name)}">
       <button class="compare-toggle${isCompared ? ' selected' : ''}" type="button" data-compare="${safe(language.name)}" aria-label="${isCompared ? 'Remove' : 'Add'} ${safe(language.name)} ${isCompared ? 'from' : 'to'} comparison" aria-pressed="${isCompared}">${isCompared ? '✓' : '+'}</button>
-      <span class="card-top"><button type="button" class="card-title" aria-label="Show traits for ${safe(language.name)}">${highlight(language.name, query)}</button>${detailLink}${link}<span class="card-arrow" aria-hidden="true">↗</span></span>
-      <span class="kind">${highlight(language.kind, query)}</span>
-      <span class="tag-row">${visibleTags.map((tag) => `<span class="tag">${highlight(tag, query)}</span>`).join('')}${moreCount ? `<span class="tag tag-more">+${moreCount} more traits</span>` : ''}</span>
-    </article>`;
+      <a class="card-main-link" href="languages/${slugify(language.name)}/" aria-label="Open ${safe(language.name)} detail page">
+        <span class="card-top"><span class="card-title">${highlight(language.name, query)}</span><span class="card-arrow" aria-hidden="true">↗</span></span>
+        <span class="kind">${highlight(language.kind, query)}</span>
+        <span class="tag-row">${visibleTags.map((tag) => `<span class="tag">${highlight(tag, query)}</span>`).join('')}${moreCount ? `<span class="tag tag-more">+${moreCount} more traits</span>` : ''}</span>
+      </a>
+      ${homeLink}
+    </li>`;
   }
 
   function sortedOptions(group, options) {
@@ -365,73 +363,6 @@
     });
   }
 
-  function showDetails(name, trigger) {
-    const language = state.languages.find((item) => item.name === name);
-    if (!language) return;
-    elements.detailsTitle.textContent = language.name;
-    elements.detailsKind.textContent = language.kind.toUpperCase();
-    const rows = FIELDS.map((field) => {
-      const row = document.createElement('p');
-      const label = document.createElement('strong');
-      label.textContent = FIELD_TITLES[field];
-      const values = document.createElement('span');
-      values.textContent = asList(language[field]).join(' · ');
-      row.append(label, values);
-      return row;
-    });
-    if (language.url) {
-      const row = document.createElement('p');
-      const label = document.createElement('strong');
-      label.textContent = 'Home';
-      const link = document.createElement('span');
-      const a = document.createElement('a');
-      a.href = normalizeUrl(language.url) || '#';
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-      a.textContent = language.url;
-      link.append(a);
-      row.append(label, link);
-      rows.push(row);
-    }
-    if (language.reviewed) {
-      const row = document.createElement('p');
-      const label = document.createElement('strong');
-      label.textContent = 'Reviewed';
-      const values = document.createElement('span');
-      values.textContent = language.reviewed;
-      row.append(label, values);
-      rows.push(row);
-    }
-    if (language.notes) {
-      const row = document.createElement('p');
-      const label = document.createElement('strong');
-      label.textContent = 'Note';
-      const values = document.createElement('span');
-      values.textContent = language.notes;
-      row.append(label, values);
-      rows.push(row);
-    }
-    if (Array.isArray(language.sources) && language.sources.length) {
-      const row = document.createElement('p');
-      const label = document.createElement('strong');
-      label.textContent = 'Sources';
-      const values = document.createElement('span');
-      language.sources.forEach((source, index) => {
-        if (index) values.append(' · ');
-        const a = document.createElement('a');
-        a.href = normalizeUrl(source) || '#';
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-        a.textContent = source;
-        values.append(a);
-      });
-      row.append(label, values);
-      rows.push(row);
-    }
-    elements.detailsList.replaceChildren(...rows);
-    openDialog(elements.details, trigger);
-  }
-
   function setTheme(theme) {
     const isLight = theme === 'light';
     document.body.classList.toggle('light', isLight);
@@ -543,9 +474,6 @@
       if (compareRemove) { toggleCompareLanguage(compareRemove.dataset.compareRemove); return; }
       const compareLang = event.target.closest('[data-compare]');
       if (compareLang) { event.stopPropagation(); toggleCompareLanguage(compareLang.dataset.compare); return; }
-      if (event.target.closest('.card-link, .card-detail-link')) return;
-      const language = event.target.closest('[data-language]');
-      if (language) showDetails(language.dataset.language, event.target.closest('.card-title') || language);
     });
 
     document.addEventListener('contextmenu', (event) => {

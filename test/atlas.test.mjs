@@ -74,3 +74,41 @@ test('Cloudflare Web Analytics is allowed by the deployed CSP', () => {
   const headers = fs.readFileSync(new URL('../dist/_headers', import.meta.url), 'utf8');
   assert.match(headers, /script-src[^\n]*static\.cloudflareinsights\.com\/beacon\.min\.js/);
 });
+
+test('cards use one semantic detail link without a duplicate modal trigger', () => {
+  const html = fs.readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8');
+  const client = fs.readFileSync(new URL('../dist/index.js', import.meta.url), 'utf8');
+  assert.match(html, /<form id="filter-groups" class="filter-groups"/);
+  assert.doesNotMatch(html, /details-dialog/);
+  assert.match(client, /class="card-main-link"/);
+  assert.doesNotMatch(client, /card-detail-link/);
+  assert.doesNotMatch(client, /function showDetails/);
+});
+
+test('crawler metadata and custom 404 are present', () => {
+  const robots = fs.readFileSync(new URL('../dist/robots.txt', import.meta.url), 'utf8');
+  const notFound = fs.readFileSync(new URL('../dist/404.html', import.meta.url), 'utf8');
+  const sitemap = fs.readFileSync(new URL('../dist/sitemap.xml', import.meta.url), 'utf8');
+  assert.match(robots, /Allow: \/\nDisallow: \/404\.html/);
+  assert.match(robots, /Sitemap: https:\/\/languageatlas\.pages\.dev\/sitemap\.xml/);
+  assert.match(notFound, /<meta name="robots" content="noindex, follow">/);
+  assert.match(notFound, /Page not found — Language Atlas/);
+  assert.equal((sitemap.match(/<lastmod>/g) ?? []).length, data.length + 1);
+  assert.equal((sitemap.match(/<changefreq>/g) ?? []).length, data.length + 1);
+});
+
+test('generated detail pages are semantic and avoid nested anchors', () => {
+  const page = fs.readFileSync(new URL('../dist/languages/python/index.html', import.meta.url), 'utf8');
+  assert.match(page, /<article[^>]+itemscope[^>]+itemtype="https:\/\/schema\.org\/TechArticle"/);
+  assert.match(page, /<time datetime="2026-08-23">2026-08-23<\/time>/);
+  assert.match(page, /<dl class="detail-facts">/);
+  assert.doesNotMatch(page, /<a[^>]*>\s*<a/);
+});
+
+test('responsive alignment primitives are present', () => {
+  const css = fs.readFileSync(new URL('../dist/index.css', import.meta.url), 'utf8');
+  assert.match(css, /\.option-control\s*\{[^}]*display:\s*grid/);
+  assert.match(css, /grid-template-columns:\s*minmax\(0, 1fr\) auto/);
+  assert.match(css, /@media \(max-width:720px\)/);
+  assert.match(css, /@media \(max-width:430px\)/);
+});
