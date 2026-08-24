@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v-bd1205c3573d22b8';
+const CACHE_VERSION = 'v-ab738bbfdaa4a450';
 const CACHE_NAME = `language-atlas-${CACHE_VERSION}`;
 const PRECACHE_ASSETS = [
   "/",
@@ -80,6 +80,7 @@ const PRECACHE_ASSETS = [
   "/languages/rust/",
   "/languages/scala/",
   "/languages/scheme/",
+  "/languages/semaprax/",
   "/languages/sqlite/",
   "/languages/standard-ml/",
   "/languages/swift/",
