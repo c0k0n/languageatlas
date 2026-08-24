@@ -2064,6 +2064,36 @@
     "notes": "Browser support was removed from the default classification because it varies by Scheme implementation and usually depends on a separate JavaScript or WebAssembly port."
   },
   {
+    "name": "SEMAPRAX",
+    "kind": "language",
+    "paradigms": [
+      "Imperative",
+      "Procedural"
+    ],
+    "typing": [
+      "Static",
+      "Strong"
+    ],
+    "execution": [
+      "Compiled"
+    ],
+    "platforms": [
+      "Linux",
+      "Web Browser"
+    ],
+    "runtimes": [
+      "Standalone executable",
+      "WebAssembly runtime"
+    ],
+    "url": "https://wavect.io/semaprax/",
+    "reviewed": "2026-08-24",
+    "sources": [
+      "https://wavect.io/semaprax/",
+      "https://github.com/wavect/semaprax"
+    ],
+    "notes": "SEMAPRAX v0.2 is an experimental pre-alpha systems-language research project, implemented in Rust and not production-ready. The classifications describe its current native C11/Clang and WebAssembly Core compiler lanes; stable declaration IDs, explicit ownership/effects/capabilities, deterministic semantic graphs, and replayable evidence-gated semantic changes are documented by the first-party project."
+  },
+  {
     "name": "SQLite",
     "kind": "query language",
     "paradigms": [
