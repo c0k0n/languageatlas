@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v-bd1205c3573d22b8';
+const CACHE_VERSION = 'v-c9f45c3fc3b43076';
 const CACHE_NAME = `language-atlas-${CACHE_VERSION}`;
 const PRECACHE_ASSETS = [
   "/",

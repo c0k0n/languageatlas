@@ -20,15 +20,18 @@
   <meta property="og:title" content="Language Atlas — Find your language" />
   <meta property="og:description"
     content="An offline-friendly field guide to programming languages. Filter by kind, paradigm, typing, execution mode, platform, and runtime." />
+  <meta property="og:image" content="https://languageatlas.pages.dev/icon-512.png" />
+
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Language Atlas — Find your language" />
   <meta name="twitter:description"
     content="An offline-friendly field guide to programming languages. Filter by kind, paradigm, typing, execution mode, platform, and runtime." />
+  <meta name="twitter:image" content="https://languageatlas.pages.dev/icon-512.png" />
   <title>Language Atlas — Find your language</title>
   <link rel="canonical" href="https://languageatlas.pages.dev/" />
   <link rel="alternate" hreflang="en" href="https://languageatlas.pages.dev/" />
-  <link rel="alternate" hreflang="x-default" href="https://languageatlas.pages.dev/" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="manifest" href="manifest.json" />
   <link rel="stylesheet" href="index.css" />
   <link rel="preload" href="data.json" as="fetch" crossorigin />
@@ -125,6 +128,7 @@
           <span class="compare-bar-label">COMPARING</span>
           <span class="compare-bar-count" id="compare-bar-count">0/5</span>
           <div class="compare-bar-chips" id="compare-chips"></div>
+          <button class="compare-bar-clear" id="compare-bar-clear" type="button">Clear all</button>
           <button class="compare-bar-done" id="compare-done" type="button">View comparison</button>
         </div>
         <div class="sr-only" id="filter-announcement" aria-live="assertive" aria-atomic="true"></div>
@@ -146,7 +150,7 @@
           <button class="action-button" id="compare-close" type="button">Close</button>
         </div>
         <div class="compare-empty" id="compare-empty">
-          <p>Click the <strong>+</strong> button on language cards to select up to <strong>5</strong> languages for a
+          <p>Use the <strong>+</strong> button on language cards to select up to <strong>5</strong> languages for a
             side-by-side comparison.</p>
         </div>
         <div class="compare-table-wrap" id="compare-table-wrap">

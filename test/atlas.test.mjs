@@ -112,3 +112,46 @@ test('responsive alignment primitives are present', () => {
   assert.match(css, /@media \(max-width:720px\)/);
   assert.match(css, /@media \(max-width:430px\)/);
 });
+
+test('comparison view closes without discarding the selection', () => {
+  const html = fs.readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8');
+  const client = fs.readFileSync(new URL('../dist/index.js', import.meta.url), 'utf8');
+  assert.match(html, /id="compare-bar-clear"/);
+  assert.match(client, /Selection kept/);
+  assert.match(client, /comparePanelOpen = false/);
+  assert.doesNotMatch(client, /compareClose[\s\S]{0,140}comparedLanguages\.clear/);
+});
+
+test('sidebar re-renders restore focus to the used control', () => {
+  const client = fs.readFileSync(new URL('../dist/index.js', import.meta.url), 'utf8');
+  assert.match(client, /\[data-exclude-group\], \[data-collapse\], \[data-group-clear\]/);
+  assert.match(client, /function toggleCollapse[\s\S]*?preserveFocus: true/);
+  assert.match(client, /function clearGroup[\s\S]*?preserveFocus: true/);
+  assert.match(client, /target\.hidden/);
+});
+
+test('interactive targets meet the WCAG 2.2 minimum size', () => {
+  const css = fs.readFileSync(new URL('../dist/index.css', import.meta.url), 'utf8');
+  assert.match(css, /\.option\s*\{[^}]*min-height:\s*24px/);
+  assert.match(css, /\.exclude-toggle\s*\{[^}]*min-height:\s*24px/);
+  assert.match(css, /\.filter-pill button\s*\{[^}]*min-height:\s*24px/);
+  assert.match(css, /\.page-shell > footer button\s*\{[^}]*min-height:\s*24px/);
+});
+
+test('both themes expose AA-contrast accent and copy colors', () => {
+  const css = fs.readFileSync(new URL('../dist/index.css', import.meta.url), 'utf8');
+  assert.match(css, /--accent:\s*#d8fa63/);
+  assert.match(css, /--option-copy:\s*#b9c7c2/);
+  assert.match(css, /body\.light\s*\{[^}]*--accent:\s*#3f6618/s);
+  assert.match(css, /body\.light\s*\{[^}]*--muted:\s*#566561/s);
+  assert.ok(contrastRatio('#3f6618', '#e5efe9') >= 4.5);
+  assert.ok(contrastRatio('#566561', '#d9e6df') >= 4.5);
+});
+
+test('social preview and apple-touch icons are declared', () => {
+  const html = fs.readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8');
+  const headers = fs.readFileSync(new URL('../dist/_headers', import.meta.url), 'utf8');
+  assert.match(html, /apple-touch-icon/);
+  assert.match(html, /og:image/);
+  assert.match(headers, /\/404\.html\n\s*X-Robots-Tag: noindex, follow/);
+});

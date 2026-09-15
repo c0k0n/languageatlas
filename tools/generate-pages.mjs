@@ -56,13 +56,13 @@ for (const entry of data) {
   <meta property="og:url" content="${pageUrl}">
   <meta property="article:modified_time" content="${escapeHtml(entry.reviewed)}">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="${escapeHtml(title)}">
-  <meta name="twitter:description" content="${escapeHtml(description)}">
+  <meta name="twitter:image" content="${siteUrl}/icon-512.png">
+  <meta property="og:image" content="${siteUrl}/icon-512.png">
   <link rel="canonical" href="${pageUrl}">
   <link rel="alternate" hreflang="en" href="${pageUrl}">
   <link rel="alternate" hreflang="x-default" href="${pageUrl}">
   <link rel="icon" type="image/svg+xml" href="../../icon.svg">
-  <link rel="manifest" href="../../manifest.json">
+  <link rel="apple-touch-icon" href="../../icon-192.png">
   <link rel="stylesheet" href="../../index.css">
   <script type="application/ld+json">${jsonLd.replace(/</g, '\\u003c')}</script>
   <title>${escapeHtml(title)}</title>

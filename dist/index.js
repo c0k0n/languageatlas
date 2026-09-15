@@ -43,7 +43,8 @@
     collapsed: new Set(),
     search: '',
     sort: 'az',
-    comparedLanguages: new Set()
+    comparedLanguages: new Set(),
+    comparePanelOpen: false
   };
 
   const elements = {
@@ -189,15 +190,20 @@
   }
 
   function focusKey() {
-    const option = document.activeElement?.closest?.('.option');
-    if (!option) return null;
-    return { group: option.dataset.group, option: option.dataset.option };
+    const control = document.activeElement?.closest?.('[data-group], [data-exclude-group], [data-collapse], [data-group-clear]');
+    if (!control) return null;
+    const { group, option, excludeGroup, excludeOption, collapse, groupClear } = control.dataset;
+    if (group !== undefined) return { selector: `.option[data-group="${group}"][data-option="${option}"]` };
+    if (excludeGroup !== undefined) return { selector: `[data-exclude-group="${excludeGroup}"][data-exclude-option="${excludeOption}"]` };
+    if (collapse !== undefined) return { selector: `[data-collapse="${collapse}"]` };
+    if (groupClear !== undefined) return { selector: `[data-collapse="${groupClear}"]` };
+    return null;
   }
 
   function restoreFocus(key) {
     if (!key) return;
-    const target = [...elements.groups.querySelectorAll('.option')].find((item) => item.dataset.group === key.group && item.dataset.option === key.option);
-    target?.focus();
+    const target = elements.groups.querySelector(key.selector);
+    if (target && !target.hidden) target.focus();
   }
 
   function render({ preserveFocus = false } = {}) {
@@ -237,7 +243,7 @@
       return `<li class="filter-pill ${type === 'exclude' ? 'excluded' : ''}">${label}<button type="button" data-remove="${safe(group)}" data-value="${safe(value)}" aria-label="Remove ${safe(value)}">×</button></li>`;
     }).join('');
     elements.sort.value = state.sort;
-    elements.comparePanel.hidden = state.comparedLanguages.size === 0;
+    elements.comparePanel.hidden = !state.comparePanelOpen;
     renderComparison();
     renderCompareBar();
     syncUrl();
@@ -283,7 +289,7 @@
     state.selected.delete(group);
     state.excluded.delete(group);
     announce(`Cleared ${FILTER_TITLES.get(group)} filters.`);
-    render();
+    render({ preserveFocus: true });
   }
 
   function clear() {
@@ -304,7 +310,7 @@
   function toggleCollapse(group) {
     if (state.collapsed.has(group)) state.collapsed.delete(group); else state.collapsed.add(group);
     storage.set(COLLAPSED_KEY, JSON.stringify([...state.collapsed]));
-    render();
+    render({ preserveFocus: true });
   }
 
   function serializeState() {
@@ -387,9 +393,21 @@
       announce(`Maximum ${COMPARE_MAX} languages for comparison.`);
       return;
     }
+    if (state.comparedLanguages.size === 0) state.comparePanelOpen = false;
     renderCards();
     renderComparison();
     renderCompareBar();
+    syncUrl();
+  }
+
+  function clearComparison() {
+    state.comparedLanguages.clear();
+    state.comparePanelOpen = false;
+    announce('Comparison cleared.');
+    renderCards();
+    renderComparison();
+    renderCompareBar();
+    elements.comparePanel.hidden = true;
     syncUrl();
   }
 
@@ -424,7 +442,7 @@
     countLabel.textContent = `${count}/${COMPARE_MAX}`;
     chips.innerHTML = names.map((name) =>
       `<span class="compare-chip"><span class="compare-chip-name">${safe(name)}</span><button type="button" class="compare-chip-remove" data-compare-remove="${safe(name)}" aria-label="Remove ${safe(name)}">&times;</button></span>`
-    ).join('') + (count < COMPARE_MAX ? `<span class="compare-chip compare-chip-hint">Click cards to add (${COMPARE_MAX - count} left)</span>` : '<span class="compare-chip compare-chip-hint compare-chip-full">Maximum reached</span>');
+    ).join('') + (count < COMPARE_MAX ? `<span class="compare-chip compare-chip-hint">Use + on cards to add (${COMPARE_MAX - count} left)</span>` : '<span class="compare-chip compare-chip-hint compare-chip-full">Maximum reached</span>');
   }
 
   function trapFocus(dialog) {
@@ -514,20 +532,18 @@
     });
     elements.theme.addEventListener('click', () => setTheme(document.body.classList.contains('light') ? 'dark' : 'light'));
     elements.compareClose.addEventListener('click', () => {
-      state.comparedLanguages.clear();
-      announce('Comparison cleared.');
-      renderCards();
-      renderComparison();
-      renderCompareBar();
+      state.comparePanelOpen = false;
+      announce('Comparison view closed. Selection kept.');
       elements.comparePanel.hidden = true;
-      syncUrl();
     });
     document.getElementById('compare-done')?.addEventListener('click', () => {
       if (state.comparedLanguages.size > 0) {
+        state.comparePanelOpen = true;
         elements.comparePanel.hidden = false;
         elements.comparePanel.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
       }
     });
+    document.getElementById('compare-bar-clear')?.addEventListener('click', clearComparison);
     elements.updateReload?.addEventListener('click', () => window.location.reload());
     document.addEventListener('keydown', (event) => {
       if (event.key === '/' && document.activeElement !== elements.search) { event.preventDefault(); elements.search.focus(); }
@@ -580,7 +596,7 @@
         });
       })
       .catch(() => { /* offline mode remains usable without a service worker */ });
-}
+  }
 
   async function init() {
     try {

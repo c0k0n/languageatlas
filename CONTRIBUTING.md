@@ -10,7 +10,7 @@ Every entry must retain a valid HTTPS `url`, at least one HTTPS `sources` entry,
 
 ## Code changes
 
-Keep the app dependency-free. Preserve offline behavior, keyboard access, responsive layout, shareable filter URLs, generated detail pages, and the privacy disclosure for Cloudflare Web Analytics. New UI states must have an accessible name and visible focus treatment. Any change to hidden elements, dialogs, pointer gestures, or live regions should include a regression test or a clearly documented manual check.
+Keep the app dependency-free. Preserve offline behavior, keyboard access, responsive layout, shareable filter URLs, generated detail pages, and the privacy disclosure for Cloudflare Web Analytics. New UI states must have an accessible name, a visible focus treatment, and a target size of at least 24 pixels in both dimensions. Any change to hidden elements, dialogs, pointer gestures, or live regions should include a regression test or a clearly documented manual check.
 
 ## Local checks
 
