@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 414" width="820" height="414" role="img" aria-labelledby="ttl dsc">
+  <title id="ttl">How Language Atlas filters combine</title>
+  <desc id="dsc">Choices inside a section widen results, sections narrow each other, NOT excludes.</desc>
+  <style>
+  text { font-family: "Avenir Next", "Segoe UI", Arial, sans-serif; }
+  .t { fill: #eaf2ef; font-size: 17px; font-weight: 600; }
+  .s { fill: #9caaa7; font-size: 12px; }
+  .lbl { fill: #eaf2ef; font-size: 12.5px; }
+  .val { fill: #9caaa7; font-size: 12px; }
+  .mono { font-family: Consolas, "Liberation Mono", monospace; }
+  .bar { transform-box: fill-box; transform-origin: left center; animation: grow .85s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .seg { animation: fade .6s ease both; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  .orbit { transform-box: view-box; animation: spin 14s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .flow { stroke-dasharray: 5 7; animation: march 1.4s linear infinite; }
+  @keyframes march { to { stroke-dashoffset: -24; } }
+  .halo { animation: pulse 2.6s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: .25; } 50% { opacity: .85; } }
+  @media (prefers-reduced-motion: reduce) {
+    .bar, .seg, .orbit, .flow, .halo { animation: none; }
+  }</style>
+  <rect width="820" height="414" rx="14" fill="#101c1d"/>
+<text x="34" y="44" class="t">Three rules, one result set</text><text x="34" y="63" class="s">every step is reflected in the shareable URL</text>  <text x="34" y="110" class="s">1 · widen</text>
+  <rect x="118" y="88" width="210" height="52" rx="10" fill="#162628" stroke="rgba(234,242,239,.14)"/>
+  <text x="130" y="106" class="s">Typing</text>
+  <rect x="130" y="112" width="66.4" height="30" rx="15" fill="#1c3032" stroke="rgba(234,242,239,.14)"/>
+  <text x="163.2" y="132" text-anchor="middle" fill="#eaf2ef" font-size="12.5">Static</text>
+  <rect x="202.4" y="112" width="73.8" height="30" rx="15" fill="#1c3032" stroke="rgba(234,242,239,.14)"/>
+  <text x="239.3" y="132" text-anchor="middle" fill="#eaf2ef" font-size="12.5">Dynamic</text>
+  <line x1="346" y1="114" x2="420" y2="114" stroke="rgba(234,242,239,.14)"/>
+  <line class="flow" x1="346" y1="114" x2="420" y2="114" stroke="#9caaa7" stroke-width="1.6"/>
+  <path d="M413 110 L420 114 L413 118" fill="none" stroke="#9caaa7" stroke-width="1.6"/>
+  <text x="438" y="110" class="lbl" fill="#d8fa63">OR inside a section</text>
+  <line x1="614" y1="114" x2="654" y2="114" stroke="rgba(234,242,239,.14)"/>
+  <line class="flow" x1="614" y1="114" x2="654" y2="114" stroke="#9caaa7" stroke-width="1.6"/>
+  <path d="M647 110 L654 114 L647 118" fill="none" stroke="#9caaa7" stroke-width="1.6"/>
+  <rect x="672" y="90" width="86" height="48" rx="10" fill="#162628" stroke="#d8fa63"/>
+  <text x="715" y="114" text-anchor="middle" fill="#d8fa63" font-size="22" font-weight="600">83</text>
+  <text x="715" y="130" text-anchor="middle" class="s">languages</text>
+  <text x="34" y="212" class="s">2 · narrow</text>
+  <rect x="118" y="190" width="210" height="52" rx="10" fill="#162628" stroke="rgba(234,242,239,.14)"/>
+  <text x="130" y="208" class="s">Runtime</text>
+  <rect x="130" y="214" width="96.0" height="30" rx="15" fill="#1c3032" stroke="rgba(234,242,239,.14)"/>
+  <text x="178" y="234" text-anchor="middle" fill="#eaf2ef" font-size="12.5">JVM (Java)</text>
+  <line x1="346" y1="216" x2="420" y2="216" stroke="rgba(234,242,239,.14)"/>
+  <line class="flow" x1="346" y1="216" x2="420" y2="216" stroke="#9caaa7" stroke-width="1.6"/>
+  <path d="M413 212 L420 216 L413 220" fill="none" stroke="#9caaa7" stroke-width="1.6"/>
+  <text x="438" y="212" class="lbl" fill="#82d8e8">AND across sections</text>
+  <line x1="614" y1="216" x2="654" y2="216" stroke="rgba(234,242,239,.14)"/>
+  <line class="flow" x1="614" y1="216" x2="654" y2="216" stroke="#9caaa7" stroke-width="1.6"/>
+  <path d="M647 212 L654 216 L647 220" fill="none" stroke="#9caaa7" stroke-width="1.6"/>
+  <rect x="672" y="192" width="86" height="48" rx="10" fill="#162628" stroke="#82d8e8"/>
+  <text x="715" y="216" text-anchor="middle" fill="#82d8e8" font-size="22" font-weight="600">7</text>
+  <text x="715" y="232" text-anchor="middle" class="s">JVM languages</text>
+  <text x="34" y="314" class="s">3 · exclude</text>
+  <rect x="118" y="292" width="210" height="52" rx="10" fill="#162628" stroke="rgba(234,242,239,.14)"/>
+  <text x="130" y="310" class="s">Paradigm</text>
+  <rect x="130" y="316" width="162.6" height="30" rx="15" fill="#1c3032" stroke="rgba(234,242,239,.14)"/>
+  <text x="211.3" y="336" text-anchor="middle" fill="#eaf2ef" font-size="12.5">NOT Object-oriented</text>
+  <line x1="346" y1="318" x2="420" y2="318" stroke="rgba(234,242,239,.14)"/>
+  <line class="flow" x1="346" y1="318" x2="420" y2="318" stroke="#9caaa7" stroke-width="1.6"/>
+  <path d="M413 314 L420 318 L413 322" fill="none" stroke="#9caaa7" stroke-width="1.6"/>
+  <text x="438" y="314" class="lbl" fill="#ff8c6b">minus the excluded set</text>
+  <line x1="614" y1="318" x2="654" y2="318" stroke="rgba(234,242,239,.14)"/>
+  <line class="flow" x1="614" y1="318" x2="654" y2="318" stroke="#9caaa7" stroke-width="1.6"/>
+  <path d="M647 314 L654 318 L647 322" fill="none" stroke="#9caaa7" stroke-width="1.6"/>
+  <rect x="672" y="294" width="86" height="48" rx="10" fill="#162628" stroke="#ff8c6b"/>
+  <text x="715" y="318" text-anchor="middle" fill="#ff8c6b" font-size="22" font-weight="600">1</text>
+  <text x="715" y="334" text-anchor="middle" class="s">Clojure</text>
+  <text x="34" y="392" class="s">Clear resets one group. Clear all resets the view. Counts on every option update as you go.</text>
+</svg>

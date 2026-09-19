@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 372" width="820" height="372" role="img" aria-labelledby="ttl dsc">
+  <title id="ttl">Language Atlas dataset composition</title>
+  <desc id="dsc">Kind breakdown of the 83 entries and how many languages label each platform.</desc>
+  <style>
+  text { font-family: "Avenir Next", "Segoe UI", Arial, sans-serif; }
+  .t { fill: #eaf2ef; font-size: 17px; font-weight: 600; }
+  .s { fill: #9caaa7; font-size: 12px; }
+  .lbl { fill: #eaf2ef; font-size: 12.5px; }
+  .val { fill: #9caaa7; font-size: 12px; }
+  .mono { font-family: Consolas, "Liberation Mono", monospace; }
+  .bar { transform-box: fill-box; transform-origin: left center; animation: grow .85s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .seg { animation: fade .6s ease both; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  .orbit { transform-box: view-box; animation: spin 14s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .flow { stroke-dasharray: 5 7; animation: march 1.4s linear infinite; }
+  @keyframes march { to { stroke-dashoffset: -24; } }
+  .halo { animation: pulse 2.6s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: .25; } 50% { opacity: .85; } }
+  @media (prefers-reduced-motion: reduce) {
+    .bar, .seg, .orbit, .flow, .halo { animation: none; }
+  }</style>
+  <rect width="820" height="372" rx="14" fill="#101c1d"/>
+<text x="34" y="44" class="t">What is in the atlas</text><text x="34" y="63" class="s">83 reviewed entries, one JSON file, no backend</text>
+  <circle cx="146" cy="214" r="83" fill="none" stroke="#1c3032" stroke-width="26"/>
+  <circle class="seg" style="animation-delay:0.15s" cx="146" cy="214" r="83" fill="none" stroke="#d8fa63" stroke-width="26" stroke-dasharray="471.24 50.27" stroke-dashoffset="0.00" transform="rotate(-90 146 214)"/>
+  <circle class="seg" style="animation-delay:0.23s" cx="146" cy="214" r="83" fill="none" stroke="#82d8e8" stroke-width="26" stroke-dasharray="18.85 502.65" stroke-dashoffset="-471.24" transform="rotate(-90 146 214)"/>
+  <circle class="seg" style="animation-delay:0.31s" cx="146" cy="214" r="83" fill="none" stroke="#ff8c6b" stroke-width="26" stroke-dasharray="18.85 502.65" stroke-dashoffset="-490.09" transform="rotate(-90 146 214)"/>
+  <circle class="seg" style="animation-delay:0.39s" cx="146" cy="214" r="83" fill="none" stroke="#eaf2ef" stroke-width="26" stroke-dasharray="6.28 515.22" stroke-dashoffset="-508.94" transform="rotate(-90 146 214)"/>
+  <circle class="seg" style="animation-delay:0.47s" cx="146" cy="214" r="83" fill="none" stroke="#9caaa7" stroke-width="26" stroke-dasharray="6.28 515.22" stroke-dashoffset="-515.22" transform="rotate(-90 146 214)"/>
+  <text x="146" y="212" text-anchor="middle" fill="#eaf2ef" font-size="30" font-weight="600">83</text>
+  <text x="146" y="232" text-anchor="middle" class="s">entries</text>
+  <g class="orbit" style="transform-origin:146px 214px"><circle cx="146" cy="131" r="4" fill="#d8fa63"/></g>
+
+  <rect x="274" y="138" width="10" height="10" rx="3" fill="#d8fa63"/>
+  <text x="292" y="147" class="lbl">language</text>
+  <text x="406" y="147" class="val">75</text>
+  <rect x="274" y="162" width="10" height="10" rx="3" fill="#82d8e8"/>
+  <text x="292" y="171" class="lbl">assembly language</text>
+  <text x="406" y="171" class="val">3</text>
+  <rect x="274" y="186" width="10" height="10" rx="3" fill="#ff8c6b"/>
+  <text x="292" y="195" class="lbl">shell language</text>
+  <text x="406" y="195" class="val">3</text>
+  <rect x="274" y="210" width="10" height="10" rx="3" fill="#eaf2ef"/>
+  <text x="292" y="219" class="lbl">portable bytecode</text>
+  <text x="406" y="219" class="val">1</text>
+  <rect x="274" y="234" width="10" height="10" rx="3" fill="#9caaa7"/>
+  <text x="292" y="243" class="lbl">query language</text>
+  <text x="406" y="243" class="val">1</text>
+
+<text x="470" y="96" class="t">Platform labels</text><text x="470" y="115" class="s">conservative: first-class targets only</text>  <text x="470" y="158" class="lbl">macOS</text>
+  <rect x="618" y="146" width="126" height="14" rx="7" fill="#1c3032"/>
+  <rect class="bar" style="animation-delay:0.12s" x="618" y="146" width="126.0" height="14" rx="7" fill="#d8fa63"/>
+  <text x="752" y="158" class="val">80</text>
+  <text x="470" y="187" class="lbl">Windows</text>
+  <rect x="618" y="175" width="126" height="14" rx="7" fill="#1c3032"/>
+  <rect class="bar" style="animation-delay:0.17s" x="618" y="175" width="126.0" height="14" rx="7" fill="#d8fa63"/>
+  <text x="752" y="187" class="val">80</text>
+  <text x="470" y="216" class="lbl">Linux</text>
+  <rect x="618" y="204" width="126" height="14" rx="7" fill="#1c3032"/>
+  <rect class="bar" style="animation-delay:0.22s" x="618" y="204" width="124.4" height="14" rx="7" fill="#d8fa63"/>
+  <text x="752" y="216" class="val">79</text>
+  <text x="470" y="245" class="lbl">Web Browser</text>
+  <rect x="618" y="233" width="126" height="14" rx="7" fill="#1c3032"/>
+  <rect class="bar" style="animation-delay:0.27s" x="618" y="233" width="29.9" height="14" rx="7" fill="#82d8e8"/>
+  <text x="752" y="245" class="val">19</text>
+  <text x="470" y="274" class="lbl">iOS</text>
+  <rect x="618" y="262" width="126" height="14" rx="7" fill="#1c3032"/>
+  <rect class="bar" style="animation-delay:0.32s" x="618" y="262" width="23.6" height="14" rx="7" fill="#82d8e8"/>
+  <text x="752" y="274" class="val">15</text>
+  <text x="470" y="303" class="lbl">Android</text>
+  <rect x="618" y="291" width="126" height="14" rx="7" fill="#1c3032"/>
+  <rect class="bar" style="animation-delay:0.37s" x="618" y="291" width="22.0" height="14" rx="7" fill="#82d8e8"/>
+  <text x="752" y="303" class="val">14</text>
+
+</svg>

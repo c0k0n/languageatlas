@@ -1,25 +1,44 @@
 # Data sources and review policy
 
-Language Atlas is a curated field guide, not a language-ranking system. Each entry is reviewed against the language’s official project site, official documentation, standards organization, or official vendor documentation. Search snippets, unsourced comparison articles, and casual community lists are not accepted as the sole basis for a classification.
+Every entry is reviewed against the language's official project site, official documentation, standards organization, or official vendor documentation. Search snippets, unsourced comparison articles, and casual community lists are never the sole basis for a classification.
 
-The `url` field is the primary source link shown to users. The `sources` array records the source URLs consulted for the entry. `reviewed` is an ISO date for the last review. `notes` records implementation-specific caveats, removed platform claims, moved documentation links, or other context that would otherwise make a label misleading.
+- `url` — the primary source shown to users.
+- `sources` — the URLs actually consulted for the entry.
+- `reviewed` — the ISO date of the last review.
+- `notes` — implementation caveats, removed platform claims, moved links: anything that would otherwise make a label misleading.
 
-## Classification rules
+## The one question behind every platform label
+
+```mermaid
+flowchart TD
+    Q[Does the core distribution ship it?] -->|Documented implementation, SDK, or first-class target| Y[Label it]
+    Q -->|Emscripten, ClojureScript, Fable, GHCJS, SwiftWasm, community port| N[Do not label it]
+    Y --> S[Cite the official source in `sources`]
+    N --> R[Record the reason in `notes`]
+    S --> D[Bump `reviewed`]
+    R --> D
+```
+
+Field rules:
 
 | Field | Rule |
 |---|---|
-| Kind | The language family or artifact type: language, assembly language, shell language, query language, or portable bytecode. |
-| Paradigm | A paradigm for which the language is commonly used or officially presented, not every construct the language can technically emulate. |
-| Typing | Static, dynamic, or gradual describes when type checking is performed. |
-| Typing strength | Strong or weak is a practical coercion/conversion label and remains inherently less formal than static/dynamic typing. |
-| Execution | Compiled means an established compiler, bytecode, or transpilation workflow exists. Interpreted means an established interpreter or VM execution path exists. Both may apply. |
-| Platform | A documented implementation, SDK, or first-class target exists for that platform. Third-party ports, experimental targets, and one-off transpilers do not automatically qualify. |
-| Runtime | The main execution ecosystem is identified, including standalone executables, language-specific runtimes, WebAssembly, JavaScript, .NET, JVM, and BEAM. |
+| Kind | Family or artifact type: language, assembly language, shell language, query language, portable bytecode. |
+| Paradigm | A paradigm the language is commonly used for or officially presented as — not every construct it can emulate. |
+| Typing | Static, dynamic, or gradual: *when* checking happens. |
+| Typing strength | Strong or weak: a practical coercion label, and inherently less formal than static/dynamic. |
+| Execution | Compiled covers a compiler, bytecode, or transpilation workflow. Interpreted covers an interpreter or VM path. Both may apply. |
+| Platform | A documented implementation, SDK, or first-class target. Third-party ports and experimental targets do not qualify. |
+| Runtime | The main execution ecosystem: standalone executable, language-specific runtime, WebAssembly, JavaScript, .NET, JVM, or BEAM. |
 
-## Review notes for the August 2026 update
+## What the 2026-08-23 review changed
 
-The August 2026 review replaced the broken 8th repository URL with the official 8th manual, moved several links to current first-party documentation, added the current official MIPS organization site with an explicit caveat, and removed platform labels that depended on separate or third-party toolchains rather than the core implementation. WebAssembly now uses its own runtime category instead of the misleading language-specific-runtime label. TypeScript is represented as compiling to JavaScript and running in a JavaScript runtime.
+![Platform labels removed in the August 2026 review, with caveat-note counts](docs/img/review-impact.svg)
 
-The review also removed broad browser/mobile claims for C, C++, Clojure, D, F#, Fortran, Go, Haskell, Java, Lean, Lua, Nim, Prolog, Python, Racket, ReasonML, Roc, Ruby, Scala, Scheme, Swift, TypeScript, V, and Zig where those claims were dependent on Emscripten, ClojureScript, Fable, GHCJS, separate ports, RubyMotion, community Android toolchains, SwiftWasm, or other implementation-specific routes. The detail pages preserve these decisions as notes rather than presenting them as universal facts.
+Twenty-four languages lost a browser or mobile label because the claim depended on a separate toolchain — Emscripten, ClojureScript, Fable, GHCJS, RubyMotion, SwiftWasm, gomobile, community Android toolchains — rather than the core implementation. TypeScript moved to "compiles to JavaScript, runs in a JavaScript runtime". WebAssembly gained its own runtime category. The broken 8th repository URL became the official manual, and MIPS now points at the current organization site with an explicit caveat that it is not an ISA reference.
 
-A future data change should include an official source link, the relevant implementation or version where applicable, and a short explanation of why the classification is universal enough for the atlas. Run `node tools/validate-data.mjs` and `node --test test/*.test.mjs` before opening a pull request.
+Nothing was deleted quietly: each decision is preserved as a `notes` entry and surfaced on that language's detail page.
+
+## Before you change the data
+
+Bring an official source link, the implementation or version where it matters, and one sentence on why the classification is broad enough for a general field guide. Then run the checks in [`CONTRIBUTING.md`](CONTRIBUTING.md).

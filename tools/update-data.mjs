@@ -27,7 +27,6 @@ const conservativePlatformChanges = {
   'Lean': ['Web Browser'],
   'Lua': ['iOS', 'Android', 'Web Browser'],
   'Nim': ['iOS', 'Android', 'Web Browser'],
-  'PHP': [],
   'Prolog': ['Web Browser'],
   'Python': ['iOS', 'Android', 'Web Browser'],
   'Racket': ['Web Browser'],

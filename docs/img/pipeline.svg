@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 214" width="820" height="214" role="img" aria-labelledby="ttl dsc">
+  <title id="ttl">Language Atlas maintenance pipeline</title>
+  <desc id="dsc">From editing data.json to the Cloudflare Pages deployment gate.</desc>
+  <style>
+  text { font-family: "Avenir Next", "Segoe UI", Arial, sans-serif; }
+  .t { fill: #eaf2ef; font-size: 17px; font-weight: 600; }
+  .s { fill: #9caaa7; font-size: 12px; }
+  .lbl { fill: #eaf2ef; font-size: 12.5px; }
+  .val { fill: #9caaa7; font-size: 12px; }
+  .mono { font-family: Consolas, "Liberation Mono", monospace; }
+  .bar { transform-box: fill-box; transform-origin: left center; animation: grow .85s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .seg { animation: fade .6s ease both; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  .orbit { transform-box: view-box; animation: spin 14s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .flow { stroke-dasharray: 5 7; animation: march 1.4s linear infinite; }
+  @keyframes march { to { stroke-dashoffset: -24; } }
+  .halo { animation: pulse 2.6s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: .25; } 50% { opacity: .85; } }
+  @media (prefers-reduced-motion: reduce) {
+    .bar, .seg, .orbit, .flow, .halo { animation: none; }
+  }</style>
+  <rect width="820" height="214" rx="14" fill="#101c1d"/>
+<text x="34" y="40" class="t">One dataset, five commands, one deploy gate</text><text x="34" y="59" class="s">generated output is committed, so no build service is needed</text>  <rect x="34" y="76" width="106" height="62" rx="10" fill="#162628" stroke="rgba(234,242,239,.14)"/>
+  <rect x="34" y="76" width="4" height="62" rx="2" fill="#d8fa63"/>
+  <text x="50" y="102" class="lbl">data.json</text>
+  <text x="50" y="120" class="s mono">edit</text>
+  <line x1="142" y1="107" x2="158" y2="107" stroke="rgba(234,242,239,.14)"/>
+  <line class="flow" x1="142" y1="107" x2="158" y2="107" stroke="#9caaa7" stroke-width="1.6"/>
+  <path d="M151 103 L158 107 L151 111" fill="none" stroke="#9caaa7" stroke-width="1.6"/>
+  <rect x="162" y="76" width="106" height="62" rx="10" fill="#162628" stroke="rgba(234,242,239,.14)"/>
+  <rect x="162" y="76" width="4" height="62" rx="2" fill="#d8fa63"/>
+  <text x="178" y="102" class="lbl">update-data</text>
+  <text x="178" y="120" class="s mono">sources</text>
+  <line x1="270" y1="107" x2="286" y2="107" stroke="rgba(234,242,239,.14)"/>
+  <line class="flow" x1="270" y1="107" x2="286" y2="107" stroke="#9caaa7" stroke-width="1.6"/>
+  <path d="M279 103 L286 107 L279 111" fill="none" stroke="#9caaa7" stroke-width="1.6"/>
+  <rect x="290" y="76" width="106" height="62" rx="10" fill="#162628" stroke="rgba(234,242,239,.14)"/>
+  <rect x="290" y="76" width="4" height="62" rx="2" fill="#82d8e8"/>
+  <text x="306" y="102" class="lbl">validate-data</text>
+  <text x="306" y="120" class="s mono">schema</text>
+  <line x1="398" y1="107" x2="414" y2="107" stroke="rgba(234,242,239,.14)"/>
+  <line class="flow" x1="398" y1="107" x2="414" y2="107" stroke="#9caaa7" stroke-width="1.6"/>
+  <path d="M407 103 L414 107 L407 111" fill="none" stroke="#9caaa7" stroke-width="1.6"/>
+  <rect x="418" y="76" width="106" height="62" rx="10" fill="#162628" stroke="rgba(234,242,239,.14)"/>
+  <rect x="418" y="76" width="4" height="62" rx="2" fill="#82d8e8"/>
+  <text x="434" y="102" class="lbl">generate-pages</text>
+  <text x="434" y="120" class="s mono">pages · sw.js</text>
+  <line x1="526" y1="107" x2="542" y2="107" stroke="rgba(234,242,239,.14)"/>
+  <line class="flow" x1="526" y1="107" x2="542" y2="107" stroke="#9caaa7" stroke-width="1.6"/>
+  <path d="M535 103 L542 107 L535 111" fill="none" stroke="#9caaa7" stroke-width="1.6"/>
+  <rect x="546" y="76" width="106" height="62" rx="10" fill="#162628" stroke="rgba(234,242,239,.14)"/>
+  <rect x="546" y="76" width="4" height="62" rx="2" fill="#ff8c6b"/>
+  <text x="562" y="102" class="lbl">node --test</text>
+  <text x="562" y="120" class="s mono">regression</text>
+  <line x1="654" y1="107" x2="670" y2="107" stroke="rgba(234,242,239,.14)"/>
+  <line class="flow" x1="654" y1="107" x2="670" y2="107" stroke="#9caaa7" stroke-width="1.6"/>
+  <path d="M663 103 L670 107 L663 111" fill="none" stroke="#9caaa7" stroke-width="1.6"/>
+  <rect x="674" y="76" width="106" height="62" rx="10" fill="#162628" stroke="rgba(234,242,239,.14)"/>
+  <rect x="674" y="76" width="4" height="62" rx="2" fill="#d8fa63"/>
+  <text x="690" y="102" class="lbl">Pages deploy</text>
+  <text x="690" y="120" class="s mono">cloudflare</text>
+  <rect x="34" y="158" width="752" height="34" rx="10" fill="#162628" stroke="rgba(234,242,239,.14)"/>
+  <circle class="halo" cx="56" cy="175" r="4" fill="#d8fa63"/>
+  <text x="70" y="180" class="s">Pull requests run the gate but do not deploy; only master publishes to Pages.</text>
+
+</svg>

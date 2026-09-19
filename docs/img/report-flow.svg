@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 196" width="820" height="196" role="img" aria-labelledby="ttl dsc">
+  <title id="ttl">Security report path</title>
+  <desc id="dsc">Private report, triage, fix, then an agreed public note.</desc>
+  <style>
+  text { font-family: "Avenir Next", "Segoe UI", Arial, sans-serif; }
+  .t { fill: #eaf2ef; font-size: 17px; font-weight: 600; }
+  .s { fill: #9caaa7; font-size: 12px; }
+  .lbl { fill: #eaf2ef; font-size: 12.5px; }
+  .val { fill: #9caaa7; font-size: 12px; }
+  .mono { font-family: Consolas, "Liberation Mono", monospace; }
+  .bar { transform-box: fill-box; transform-origin: left center; animation: grow .85s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .seg { animation: fade .6s ease both; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  .orbit { transform-box: view-box; animation: spin 14s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .flow { stroke-dasharray: 5 7; animation: march 1.4s linear infinite; }
+  @keyframes march { to { stroke-dashoffset: -24; } }
+  .halo { animation: pulse 2.6s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: .25; } 50% { opacity: .85; } }
+  @media (prefers-reduced-motion: reduce) {
+    .bar, .seg, .orbit, .flow, .halo { animation: none; }
+  }</style>
+  <rect width="820" height="196" rx="14" fill="#101c1d"/>
+<text x="34" y="40" class="t">Report privately, disclose together</text><text x="34" y="59" class="s">never open a public issue with exploitation detail</text>  <rect x="34" y="76" width="170" height="62" rx="10" fill="#162628" stroke="rgba(234,242,239,.14)"/>
+  <rect x="34" y="76" width="4" height="62" rx="2" fill="#ff8c6b"/>
+  <text x="50" y="102" class="lbl">Private report</text>
+  <text x="50" y="120" class="s mono">GitHub or DM</text>
+  <line x1="206" y1="107" x2="224" y2="107" stroke="rgba(234,242,239,.14)"/>
+  <line class="flow" x1="206" y1="107" x2="224" y2="107" stroke="#9caaa7" stroke-width="1.6"/>
+  <path d="M217 103 L224 107 L217 111" fill="none" stroke="#9caaa7" stroke-width="1.6"/>
+  <rect x="228" y="76" width="170" height="62" rx="10" fill="#162628" stroke="rgba(234,242,239,.14)"/>
+  <rect x="228" y="76" width="4" height="62" rx="2" fill="#82d8e8"/>
+  <text x="244" y="102" class="lbl">Triage</text>
+  <text x="244" y="120" class="s mono">best effort</text>
+  <line x1="400" y1="107" x2="418" y2="107" stroke="rgba(234,242,239,.14)"/>
+  <line class="flow" x1="400" y1="107" x2="418" y2="107" stroke="#9caaa7" stroke-width="1.6"/>
+  <path d="M411 103 L418 107 L411 111" fill="none" stroke="#9caaa7" stroke-width="1.6"/>
+  <rect x="422" y="76" width="170" height="62" rx="10" fill="#162628" stroke="rgba(234,242,239,.14)"/>
+  <rect x="422" y="76" width="4" height="62" rx="2" fill="#d8fa63"/>
+  <text x="438" y="102" class="lbl">Fix and test</text>
+  <text x="438" y="120" class="s mono">regression suite</text>
+  <line x1="594" y1="107" x2="612" y2="107" stroke="rgba(234,242,239,.14)"/>
+  <line class="flow" x1="594" y1="107" x2="612" y2="107" stroke="#9caaa7" stroke-width="1.6"/>
+  <path d="M605 103 L612 107 L605 111" fill="none" stroke="#9caaa7" stroke-width="1.6"/>
+  <rect x="616" y="76" width="170" height="62" rx="10" fill="#162628" stroke="rgba(234,242,239,.14)"/>
+  <rect x="616" y="76" width="4" height="62" rx="2" fill="#d8fa63"/>
+  <text x="632" y="102" class="lbl">Public note</text>
+  <text x="632" y="120" class="s mono">after the fix</text>
+
+</svg>

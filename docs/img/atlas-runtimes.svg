@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 412" width="820" height="412" role="img" aria-labelledby="ttl dsc">
+  <title id="ttl">Language Atlas runtime distribution</title>
+  <desc id="dsc">Runtime ecosystem counts plus headline dataset facts.</desc>
+  <style>
+  text { font-family: "Avenir Next", "Segoe UI", Arial, sans-serif; }
+  .t { fill: #eaf2ef; font-size: 17px; font-weight: 600; }
+  .s { fill: #9caaa7; font-size: 12px; }
+  .lbl { fill: #eaf2ef; font-size: 12.5px; }
+  .val { fill: #9caaa7; font-size: 12px; }
+  .mono { font-family: Consolas, "Liberation Mono", monospace; }
+  .bar { transform-box: fill-box; transform-origin: left center; animation: grow .85s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .seg { animation: fade .6s ease both; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  .orbit { transform-box: view-box; animation: spin 14s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .flow { stroke-dasharray: 5 7; animation: march 1.4s linear infinite; }
+  @keyframes march { to { stroke-dashoffset: -24; } }
+  .halo { animation: pulse 2.6s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: .25; } 50% { opacity: .85; } }
+  @media (prefers-reduced-motion: reduce) {
+    .bar, .seg, .orbit, .flow, .halo { animation: none; }
+  }</style>
+  <rect width="820" height="412" rx="14" fill="#101c1d"/>
+<text x="34" y="44" class="t">Where the code actually runs</text><text x="34" y="63" class="s">7 runtime categories, 43 entries on the largest</text>
+  <text x="34" y="98" class="lbl">Language-specific runtime</text>
+  <rect x="234" y="86" width="510" height="14" rx="7" fill="#1c3032"/>
+  <rect class="bar" style="animation-delay:0.12s" x="234" y="86" width="510.0" height="14" rx="7" fill="#d8fa63"/>
+  <text x="752" y="98" class="val">43</text>
+  <text x="34" y="127" class="lbl">Standalone executable</text>
+  <rect x="234" y="115" width="510" height="14" rx="7" fill="#1c3032"/>
+  <rect class="bar" style="animation-delay:0.17s" x="234" y="115" width="427.0" height="14" rx="7" fill="#82d8e8"/>
+  <text x="752" y="127" class="val">36</text>
+  <text x="34" y="156" class="lbl">JVM (Java)</text>
+  <rect x="234" y="144" width="510" height="14" rx="7" fill="#1c3032"/>
+  <rect class="bar" style="animation-delay:0.22s" x="234" y="144" width="83.0" height="14" rx="7" fill="#ff8c6b"/>
+  <text x="752" y="156" class="val">7</text>
+  <text x="34" y="185" class="lbl">BEAM (Erlang)</text>
+  <rect x="234" y="173" width="510" height="14" rx="7" fill="#1c3032"/>
+  <rect class="bar" style="animation-delay:0.27s" x="234" y="173" width="47.4" height="14" rx="7" fill="#ff8c6b"/>
+  <text x="752" y="185" class="val">4</text>
+  <text x="34" y="214" class="lbl">Common Language Runtime (.NET)</text>
+  <rect x="234" y="202" width="510" height="14" rx="7" fill="#1c3032"/>
+  <rect class="bar" style="animation-delay:0.32s" x="234" y="202" width="47.4" height="14" rx="7" fill="#ff8c6b"/>
+  <text x="752" y="214" class="val">4</text>
+  <text x="34" y="243" class="lbl">JavaScript runtime</text>
+  <rect x="234" y="231" width="510" height="14" rx="7" fill="#1c3032"/>
+  <rect class="bar" style="animation-delay:0.37s" x="234" y="231" width="35.6" height="14" rx="7" fill="#ff8c6b"/>
+  <text x="752" y="243" class="val">3</text>
+  <text x="34" y="272" class="lbl">WebAssembly runtime</text>
+  <rect x="234" y="260" width="510" height="14" rx="7" fill="#1c3032"/>
+  <rect class="bar" style="animation-delay:0.42s" x="234" y="260" width="11.9" height="14" rx="7" fill="#ff8c6b"/>
+  <text x="752" y="272" class="val">1</text>
+  <rect x="34" y="300" width="178" height="66" rx="10" fill="#162628" stroke="rgba(234,242,239,.14)"/>
+  <text x="123" y="336" text-anchor="middle" fill="#d8fa63" font-size="24" font-weight="600">83</text>
+  <text x="123" y="356" text-anchor="middle" class="s">entries</text>
+  <rect x="224" y="300" width="178" height="66" rx="10" fill="#162628" stroke="rgba(234,242,239,.14)"/>
+  <text x="313" y="336" text-anchor="middle" fill="#d8fa63" font-size="24" font-weight="600">84</text>
+  <text x="313" y="356" text-anchor="middle" class="s">sitemap URLs</text>
+  <rect x="414" y="300" width="178" height="66" rx="10" fill="#162628" stroke="rgba(234,242,239,.14)"/>
+  <text x="503" y="336" text-anchor="middle" fill="#d8fa63" font-size="24" font-weight="600">31</text>
+  <text x="503" y="356" text-anchor="middle" class="s">taxonomy values</text>
+  <rect x="604" y="300" width="178" height="66" rx="10" fill="#162628" stroke="rgba(234,242,239,.14)"/>
+  <text x="693" y="336" text-anchor="middle" fill="#d8fa63" font-size="24" font-weight="600">1</text>
+  <text x="693" y="356" text-anchor="middle" class="s">review date</text>
+  <text x="34" y="396" class="s">WebAssembly keeps its own runtime category instead of borrowing a language-specific label.</text>
+</svg>

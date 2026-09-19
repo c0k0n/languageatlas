@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" width="820" height="330" role="img" aria-labelledby="ttl dsc">
+  <title id="ttl">Language Atlas trait distribution</title>
+  <desc id="dsc">Paradigm, typing, and execution-mode counts across the dataset.</desc>
+  <style>
+  text { font-family: "Avenir Next", "Segoe UI", Arial, sans-serif; }
+  .t { fill: #eaf2ef; font-size: 17px; font-weight: 600; }
+  .s { fill: #9caaa7; font-size: 12px; }
+  .lbl { fill: #eaf2ef; font-size: 12.5px; }
+  .val { fill: #9caaa7; font-size: 12px; }
+  .mono { font-family: Consolas, "Liberation Mono", monospace; }
+  .bar { transform-box: fill-box; transform-origin: left center; animation: grow .85s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .seg { animation: fade .6s ease both; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  .orbit { transform-box: view-box; animation: spin 14s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .flow { stroke-dasharray: 5 7; animation: march 1.4s linear infinite; }
+  @keyframes march { to { stroke-dashoffset: -24; } }
+  .halo { animation: pulse 2.6s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: .25; } 50% { opacity: .85; } }
+  @media (prefers-reduced-motion: reduce) {
+    .bar, .seg, .orbit, .flow, .halo { animation: none; }
+  }</style>
+  <rect width="820" height="330" rx="14" fill="#101c1d"/>
+<text x="34" y="44" class="t">How the entries are labelled</text><text x="34" y="63" class="s">multi-select fields, so columns do not sum to 83</text>
+<text x="34" y="84" class="t">Paradigm</text>  <text x="34" y="146" class="lbl">Imperative</text>
+  <rect x="182" y="134" width="50" height="14" rx="7" fill="#1c3032"/>
+  <rect class="bar" style="animation-delay:0.12s" x="182" y="134" width="50.0" height="14" rx="7" fill="#d8fa63"/>
+  <text x="240" y="146" class="val">70</text>
+  <text x="34" y="175" class="lbl">Object-oriented</text>
+  <rect x="182" y="163" width="50" height="14" rx="7" fill="#1c3032"/>
+  <rect class="bar" style="animation-delay:0.17s" x="182" y="163" width="35.7" height="14" rx="7" fill="#d8fa63"/>
+  <text x="240" y="175" class="val">50</text>
+  <text x="34" y="204" class="lbl">Functional</text>
+  <rect x="182" y="192" width="50" height="14" rx="7" fill="#1c3032"/>
+  <rect class="bar" style="animation-delay:0.22s" x="182" y="192" width="35.0" height="14" rx="7" fill="#d8fa63"/>
+  <text x="240" y="204" class="val">49</text>
+  <text x="34" y="233" class="lbl">Procedural</text>
+  <rect x="182" y="221" width="50" height="14" rx="7" fill="#1c3032"/>
+  <rect class="bar" style="animation-delay:0.27s" x="182" y="221" width="28.6" height="14" rx="7" fill="#d8fa63"/>
+  <text x="240" y="233" class="val">40</text>
+  <text x="34" y="262" class="lbl">Declarative</text>
+  <rect x="182" y="250" width="50" height="14" rx="7" fill="#1c3032"/>
+  <rect class="bar" style="animation-delay:0.32s" x="182" y="250" width="10.0" height="14" rx="7" fill="#d8fa63"/>
+  <text x="240" y="262" class="val">14</text>
+  <text x="34" y="291" class="lbl">Logic</text>
+  <rect x="182" y="279" width="50" height="14" rx="7" fill="#1c3032"/>
+  <rect class="bar" style="animation-delay:0.37s" x="182" y="279" width="3.0" height="14" rx="7" fill="#d8fa63"/>
+  <text x="240" y="291" class="val">2</text>
+<text x="294" y="84" class="t">Typing</text>  <text x="294" y="146" class="lbl">Strong</text>
+  <rect x="442" y="134" width="50" height="14" rx="7" fill="#1c3032"/>
+  <rect class="bar" style="animation-delay:0.12s" x="442" y="134" width="50.0" height="14" rx="7" fill="#82d8e8"/>
+  <text x="500" y="146" class="val">63</text>
+  <text x="294" y="175" class="lbl">Static</text>
+  <rect x="442" y="163" width="50" height="14" rx="7" fill="#1c3032"/>
+  <rect class="bar" style="animation-delay:0.17s" x="442" y="163" width="34.1" height="14" rx="7" fill="#82d8e8"/>
+  <text x="500" y="175" class="val">43</text>
+  <text x="294" y="204" class="lbl">Dynamic</text>
+  <rect x="442" y="192" width="50" height="14" rx="7" fill="#1c3032"/>
+  <rect class="bar" style="animation-delay:0.22s" x="442" y="192" width="32.5" height="14" rx="7" fill="#82d8e8"/>
+  <text x="500" y="204" class="val">41</text>
+  <text x="294" y="233" class="lbl">Weak</text>
+  <rect x="442" y="221" width="50" height="14" rx="7" fill="#1c3032"/>
+  <rect class="bar" style="animation-delay:0.27s" x="442" y="221" width="15.9" height="14" rx="7" fill="#82d8e8"/>
+  <text x="500" y="233" class="val">20</text>
+  <text x="294" y="262" class="lbl">Gradual</text>
+  <rect x="442" y="250" width="50" height="14" rx="7" fill="#1c3032"/>
+  <rect class="bar" style="animation-delay:0.32s" x="442" y="250" width="4.8" height="14" rx="7" fill="#82d8e8"/>
+  <text x="500" y="262" class="val">6</text>
+<text x="554" y="84" class="t">Execution</text><text x="554" y="103" class="s">41 entries are both</text>  <text x="554" y="146" class="lbl">Compiled</text>
+  <rect x="702" y="134" width="42" height="14" rx="7" fill="#1c3032"/>
+  <rect class="bar" style="animation-delay:0.12s" x="702" y="134" width="42.0" height="14" rx="7" fill="#ff8c6b"/>
+  <text x="752" y="146" class="val">71</text>
+  <text x="554" y="175" class="lbl">Interpreted</text>
+  <rect x="702" y="163" width="42" height="14" rx="7" fill="#1c3032"/>
+  <rect class="bar" style="animation-delay:0.17s" x="702" y="163" width="31.4" height="14" rx="7" fill="#ff8c6b"/>
+  <text x="752" y="175" class="val">53</text>
+  <text x="34" y="312" class="s">Typing splits "when types are checked" (static / dynamic / gradual) from "how strictly" (strong / weak).</text>
+</svg>

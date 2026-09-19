@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 372" width="820" height="372" role="img" aria-labelledby="ttl dsc">
+  <title id="ttl">Anatomy of a dataset entry</title>
+  <desc id="dsc">Required fields, optional notes, and the provenance every entry must carry.</desc>
+  <style>
+  text { font-family: "Avenir Next", "Segoe UI", Arial, sans-serif; }
+  .t { fill: #eaf2ef; font-size: 17px; font-weight: 600; }
+  .s { fill: #9caaa7; font-size: 12px; }
+  .lbl { fill: #eaf2ef; font-size: 12.5px; }
+  .val { fill: #9caaa7; font-size: 12px; }
+  .mono { font-family: Consolas, "Liberation Mono", monospace; }
+  .bar { transform-box: fill-box; transform-origin: left center; animation: grow .85s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .seg { animation: fade .6s ease both; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  .orbit { transform-box: view-box; animation: spin 14s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .flow { stroke-dasharray: 5 7; animation: march 1.4s linear infinite; }
+  @keyframes march { to { stroke-dashoffset: -24; } }
+  .halo { animation: pulse 2.6s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: .25; } 50% { opacity: .85; } }
+  @media (prefers-reduced-motion: reduce) {
+    .bar, .seg, .orbit, .flow, .halo { animation: none; }
+  }</style>
+  <rect width="820" height="372" rx="14" fill="#101c1d"/>
+<text x="34" y="40" class="t">One entry, ten fields</text><text x="34" y="59" class="s">required fields are checked by tools/validate-data.mjs</text>  <rect x="34" y="66" width="400" height="286" rx="10" fill="#162628" stroke="rgba(234,242,239,.14)"/>
+  <text x="52" y="90" class="s mono">8th · dist/data.json</text>
+  <text x="52" y="112" class="s mono" fill="#d8fa63">name</text>
+  <text x="170" y="112" class="s mono">&quot;8th&quot;</text>
+  <text x="368" y="112" class="s" text-anchor="end" fill="#d8fa63">required</text>
+  <text x="52" y="133" class="s mono" fill="#d8fa63">kind</text>
+  <text x="170" y="133" class="s mono">&quot;language&quot;</text>
+  <text x="368" y="133" class="s" text-anchor="end" fill="#d8fa63">required</text>
+  <text x="52" y="154" class="s mono" fill="#d8fa63">paradigms</text>
+  <text x="170" y="154" class="s mono">[3 values]</text>
+  <text x="368" y="154" class="s" text-anchor="end" fill="#d8fa63">required</text>
+  <text x="52" y="175" class="s mono" fill="#d8fa63">typing</text>
+  <text x="170" y="175" class="s mono">[2 values]</text>
+  <text x="368" y="175" class="s" text-anchor="end" fill="#d8fa63">required</text>
+  <text x="52" y="196" class="s mono" fill="#d8fa63">execution</text>
+  <text x="170" y="196" class="s mono">[1 value]</text>
+  <text x="368" y="196" class="s" text-anchor="end" fill="#d8fa63">required</text>
+  <text x="52" y="217" class="s mono" fill="#d8fa63">platforms</text>
+  <text x="170" y="217" class="s mono">[5 values]</text>
+  <text x="368" y="217" class="s" text-anchor="end" fill="#d8fa63">required</text>
+  <text x="52" y="238" class="s mono" fill="#d8fa63">runtimes</text>
+  <text x="170" y="238" class="s mono">[1 value]</text>
+  <text x="368" y="238" class="s" text-anchor="end" fill="#d8fa63">required</text>
+  <text x="52" y="259" class="s mono" fill="#82d8e8">url</text>
+  <text x="170" y="259" class="s mono">https…</text>
+  <text x="368" y="259" class="s" text-anchor="end" fill="#d8fa63">required</text>
+  <text x="52" y="280" class="s mono" fill="#82d8e8">reviewed</text>
+  <text x="170" y="280" class="s mono">&quot;2026-08-23&quot;</text>
+  <text x="368" y="280" class="s" text-anchor="end" fill="#d8fa63">required</text>
+  <text x="52" y="301" class="s mono" fill="#82d8e8">sources</text>
+  <text x="170" y="301" class="s mono">[https…]</text>
+  <text x="368" y="301" class="s" text-anchor="end" fill="#d8fa63">required</text>
+  <text x="52" y="322" class="s mono" fill="#ff8c6b">notes</text>
+  <text x="170" y="322" class="s mono">&quot;caveat&quot;</text>
+  <text x="368" y="322" class="s" text-anchor="end" fill="#9caaa7">optional</text>
+  <rect x="462" y="82" width="324" height="52" rx="10" fill="#162628" stroke="rgba(234,242,239,.14)"/>
+  <text x="480" y="104" class="lbl">Cite first-party sources</text>
+  <text x="480" y="122" class="s">Official docs, standards, vendors</text>
+  <rect x="462" y="148" width="324" height="52" rx="10" fill="#162628" stroke="rgba(234,242,239,.14)"/>
+  <text x="480" y="170" class="lbl">Keep labels conservative</text>
+  <text x="480" y="188" class="s">Label the core implementation</text>
+  <rect x="462" y="214" width="324" height="52" rx="10" fill="#162628" stroke="rgba(234,242,239,.14)"/>
+  <text x="480" y="236" class="lbl">Update the review date</text>
+  <text x="480" y="254" class="s">Bump it whenever a label moves</text>
+  <rect x="462" y="280" width="324" height="52" rx="10" fill="#162628" stroke="rgba(234,242,239,.14)"/>
+  <text x="480" y="302" class="lbl">Explain caveats in notes</text>
+  <text x="480" y="320" class="s">Shown on the detail page</text>
+
+</svg>
