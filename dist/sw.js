@@ -1,10 +1,12 @@
-const CACHE_VERSION = 'v-c9f45c3fc3b43076';
+const CACHE_VERSION = 'v-ffb25944d50d4601';
 const CACHE_NAME = `language-atlas-${CACHE_VERSION}`;
+const CACHE_PREFIX = 'language-atlas-';
 const PRECACHE_ASSETS = [
   "/",
   "/index.html",
   "/index.css",
   "/index.js",
+  "/core.js",
   "/data.json",
   "/manifest.json",
   "/icon.svg",
@@ -98,22 +100,53 @@ const PRECACHE_ASSETS = [
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_ASSETS)).then(() => self.skipWaiting()));
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    // Cache each asset on its own. addAll() is all-or-nothing, so a single
+    // transient 404 across ~96 requests would leave the site with no offline
+    // support at all; here a failure only costs that one page.
+    const results = await Promise.allSettled(PRECACHE_ASSETS.map((asset) => cache.add(asset)));
+    const failed = PRECACHE_ASSETS.filter((asset, index) => results[index].status === 'rejected');
+    if (failed.length) console.warn('[sw] not precached:', failed);
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((key) => key.startsWith('language-atlas-') && key !== CACHE_NAME).map((key) => caches.delete(key)))).then(() => self.clients.claim()));
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME).map((key) => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
 
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
-  const url = new URL(event.request.url);
-  if (url.origin !== location.origin) return;
-  event.respondWith(caches.match(event.request).then((cached) => {
-    const fetched = fetch(event.request).then((response) => {
-      if (response.ok) caches.open(CACHE_NAME).then((cache) => cache.put(event.request, response.clone()));
+  const request = event.request;
+  if (request.method !== 'GET') return;
+  if (new URL(request.url).origin !== location.origin) return;
+  event.respondWith((async () => {
+    const cached = await caches.match(request);
+    const network = fetch(request).then(async (response) => {
+      if (response.ok) {
+        // Awaited and handed to waitUntil, so the write survives worker shutdown.
+        const cache = await caches.open(CACHE_NAME);
+        await cache.put(request, response.clone());
+      }
       return response;
-    }).catch(() => cached || (event.request.mode === 'navigate' ? caches.match('/') : undefined));
-    return cached || fetched;
-  }));
+    }).catch(() => null);
+    if (cached) {
+      // Stale-while-revalidate: answer now, refresh for next time.
+      event.waitUntil(network);
+      return cached;
+    }
+    const response = await network;
+    if (response) return response;
+    if (request.mode === 'navigate') {
+      const shell = await caches.match('/');
+      if (shell) return shell;
+    }
+    // Never hand respondWith() undefined: that throws and surfaces as a
+    // network error instead of an honest offline response.
+    return new Response('Offline', {status: 503, statusText: 'Offline', headers: {'Content-Type': 'text/plain; charset=utf-8'}});
+  })());
 });

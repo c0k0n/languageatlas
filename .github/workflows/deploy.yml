@@ -36,14 +36,22 @@ jobs:
       - name: Regenerate static pages and service worker
         run: node tools/generate-pages.mjs
 
+      - name: Regenerate documentation charts
+        run: node tools/generate-doc-charts.mjs
+
+      # Everything the generators write must already be committed, or a deploy
+      # would publish files that differ from the repository.
       - name: Verify generated files are committed
-        run: git diff --exit-code -- dist/data.json dist/sitemap.xml dist/sw.js dist/languages
+        run: git diff --exit-code -- dist/404.html dist/robots.txt dist/sitemap.xml dist/sw.js dist/core.js dist/languages docs/img
 
       - name: Run regression tests
         run: node --test test/*.test.mjs
 
       - name: Check JavaScript syntax
-        run: node --check dist/index.js
+        run: node --check dist/index.js && node --check dist/core.js && node --check dist/sw.js
+
+      - name: Check for whitespace errors
+        run: git diff --check
 
   deploy:
     name: Deploy to Cloudflare Pages

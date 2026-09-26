@@ -3,3 +3,12 @@
 # excludes it from the Languages bar, so override that here.
 dist/** linguist-vendored=false
 dist/** linguist-detectable=true
+
+# Every generated file (HTML, CSS, JS, JSON, XML, SVG, TXT) is written with LF
+# endings. Normalising here keeps the generators byte-reproducible on Windows,
+# macOS, and Linux, so the CI "generated files are committed" check compares
+# content rather than line endings.
+* text=auto eol=lf
+
+# Raster icons are binary and must never be line-ending normalised.
+*.png binary

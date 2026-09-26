@@ -33,6 +33,8 @@ Field rules:
 
 ## What the 2026-08-23 review changed
 
+The decisions themselves live in [`tools/review.mjs`](tools/review.mjs) — the source replacements, the withdrawn platform labels, and the caveat notes. `tools/update-data.mjs` applies them to the dataset without overwriting anything you set by hand, and the regression suite fails if the record and the dataset ever disagree.
+
 ![Platform labels removed in the August 2026 review, with caveat-note counts](docs/img/review-impact.svg)
 
 Twenty-four languages lost a browser or mobile label because the claim depended on a separate toolchain — Emscripten, ClojureScript, Fable, GHCJS, RubyMotion, SwiftWasm, gomobile, community Android toolchains — rather than the core implementation. TypeScript moved to "compiles to JavaScript, runs in a JavaScript runtime". WebAssembly gained its own runtime category. The broken 8th repository URL became the official manual, and MIPS now points at the current organization site with an explicit caveat that it is not an ISA reference.

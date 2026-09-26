@@ -3,18 +3,18 @@
  *
  * The charts are checked in so GitHub renders them without a build step, and they
  * are derived from the dataset so they cannot drift away from it. Run this after
- * any change to dist/data.json or tools/update-data.mjs.
+ * any change to dist/data.json or tools/review.mjs.
  *
  *   node tools/generate-doc-charts.mjs
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { REVIEW_DATE, removalSummary } from './review.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = path.join(root, 'docs', 'img');
 const data = JSON.parse(fs.readFileSync(path.join(root, 'dist/data.json'), 'utf8'));
-const updateSource = fs.readFileSync(path.join(root, 'tools/update-data.mjs'), 'utf8');
 
 const C = {
   canvas: '#101c1d',
@@ -160,19 +160,7 @@ const kindSlices = kinds.map(([label, value], index) => ({
   color: kindColors[index % kindColors.length]
 }));
 
-const removals = (() => {
-  const block = updateSource.split('const conservativePlatformChanges = {')[1]?.split('\n};')[0] ?? '';
-  const changes = new Map();
-  for (const match of block.matchAll(/'([^']+)':\s*\[([^\]]*)\]/g)) {
-    const values = match[2].split(',').map((value) => value.trim().replace(/^'|'$/g, '')).filter(Boolean);
-    if (values.length) changes.set(match[1], values);
-  }
-  const counts = new Map();
-  for (const values of changes.values()) {
-    for (const value of values) counts.set(value, (counts.get(value) ?? 0) + 1);
-  }
-  return { languages: changes.size, counts: [...counts.entries()].sort((a, b) => b[1] - a[1]) };
-})();
+const removals = removalSummary();
 
 const caveatNotes = data.filter((entry) => entry.notes).length;
 const removalNotes = data.filter((entry) => /removed/i.test(entry.notes ?? '')).length;
@@ -453,7 +441,7 @@ write(
     title: 'August 2026 review impact',
     desc: 'Platform labels removed because they depended on separate toolchains.',
     body: [
-      heading(34, 44, 'What the 2026-08-23 review changed', `${removals.languages} languages lost a platform label, ${caveatNotes} entries now carry a caveat note`),
+      heading(34, 44, `What the ${REVIEW_DATE} review changed`, `${removals.languages} languages lost a platform label, ${caveatNotes} entries now carry a caveat note`),
       bars({
         x: 34,
         y: 96,

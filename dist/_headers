@@ -1,5 +1,10 @@
 # Language Atlas — custom response headers for Cloudflare Pages.
 # Format: URL pattern, then indented "Name: value" lines.
+#
+# The Content-Security-Policy is site-wide rather than 404-only: the policy is
+# identical to the one Cloudflare documents for Web Analytics, and the app ships
+# no inline scripts, no inline styles, and no external origins beyond the beacon.
+# JSON-LD blocks are data, not executed script, so script-src does not block them.
 
 /*
   X-Content-Type-Options: nosniff
@@ -10,7 +15,7 @@
   Cross-Origin-Resource-Policy: same-origin
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Robots-Tag: index, follow
+  Content-Security-Policy: default-src 'none'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; font-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
 
 /404.html
   X-Robots-Tag: noindex, follow
-  Content-Security-Policy: default-src 'none'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js; style-src 'self'; img-src 'self'; connect-src 'self' https://cloudflareinsights.com; font-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests

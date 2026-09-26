@@ -1077,10 +1077,10 @@
       "Language-specific runtime",
       "JavaScript runtime"
     ],
-    "url": "https://www.idris-lang.org",
+    "url": "https://idris-lang.org/",
     "reviewed": "2026-08-23",
     "sources": [
-      "https://www.idris-lang.org"
+      "https://idris-lang.org/"
     ]
   },
   {
@@ -1171,10 +1171,10 @@
     "runtimes": [
       "Language-specific runtime"
     ],
-    "url": "https://jqlang.github.io/jq/",
+    "url": "https://jqlang.org/",
     "reviewed": "2026-08-23",
     "sources": [
-      "https://jqlang.github.io/jq/"
+      "https://jqlang.org/"
     ]
   },
   {
@@ -1681,10 +1681,10 @@
     "runtimes": [
       "Language-specific runtime"
     ],
-    "url": "https://purescript.org",
+    "url": "https://www.purescript.org/",
     "reviewed": "2026-08-23",
     "sources": [
-      "https://purescript.org"
+      "https://www.purescript.org/"
     ]
   },
   {
@@ -1993,10 +1993,10 @@
     "runtimes": [
       "Standalone executable"
     ],
-    "url": "https://www.rust-lang.org",
+    "url": "https://rust-lang.org/",
     "reviewed": "2026-08-23",
     "sources": [
-      "https://www.rust-lang.org"
+      "https://rust-lang.org/"
     ]
   },
   {
@@ -2242,10 +2242,10 @@
     "runtimes": [
       "Language-specific runtime"
     ],
-    "url": "https://uiua.org",
+    "url": "https://www.uiua.org/",
     "reviewed": "2026-08-23",
     "sources": [
-      "https://uiua.org"
+      "https://www.uiua.org/"
     ]
   },
   {
@@ -2271,10 +2271,10 @@
     "runtimes": [
       "Language-specific runtime"
     ],
-    "url": "https://unison-lang.org",
+    "url": "https://www.unison-lang.org/",
     "reviewed": "2026-08-23",
     "sources": [
-      "https://unison-lang.org"
+      "https://www.unison-lang.org/"
     ]
   },
   {
